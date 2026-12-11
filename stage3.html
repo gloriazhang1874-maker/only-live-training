@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ONLY 城市号主播培训 · 第三阶段｜讲款能力</title>
+<style>
+  :root{
+    --navy:#1d3557;
+    --blue:#2a6db5;
+    --blue-light:#e8f1fa;
+    --accent:#e0547a;
+    --gold:#d9a441;
+    --red:#d95050;
+    --orange:#e08344;
+    --green:#2e9e6b;
+    --text:#2b3442;
+    --muted:#6b7688;
+    --bg:#f7f9fc;
+    --card:#ffffff;
+    --line:#e3e9f2;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+    background:var(--bg);color:var(--text);overflow:hidden;
+  }
+  .deck{position:relative;width:100vw;height:100vh;}
+  .slide{
+    position:absolute;inset:0;display:none;
+    flex-direction:column;padding:44px 64px 76px;
+    overflow-y:auto;background:var(--bg);
+  }
+  .slide.active{display:flex;animation:fadeIn .45s ease both;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+  .slide::-webkit-scrollbar{width:8px;}
+  .slide::-webkit-scrollbar-thumb{background:#c9d4e3;border-radius:4px;}
+
+  /* ===== Cover ===== */
+  .cover{
+    background:linear-gradient(135deg,#16294a 0%,#1d3f6e 55%,#c34a72 100%);
+    color:#fff;justify-content:center;align-items:flex-start;
+  }
+  .cover .brand-tag{
+    display:inline-block;border:1px solid rgba(255,255,255,.5);
+    padding:6px 18px;border-radius:999px;font-size:15px;letter-spacing:4px;margin-bottom:34px;
+  }
+  .cover h1{font-size:54px;font-weight:700;letter-spacing:2px;line-height:1.25;}
+  .cover h2{font-size:24px;font-weight:400;margin-top:18px;color:rgba(255,255,255,.85);letter-spacing:5px;}
+  .cover .sub{margin-top:46px;display:flex;gap:14px;flex-wrap:wrap;}
+  .cover .chip{
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+    padding:8px 20px;border-radius:8px;font-size:15px;
+  }
+  .cover .deco{
+    position:absolute;right:-120px;bottom:-120px;width:460px;height:460px;border-radius:50%;
+    background:radial-gradient(circle,rgba(224,84,122,.4),transparent 70%);
+  }
+  .cover .deco2{
+    position:absolute;right:140px;top:-100px;width:300px;height:300px;border-radius:50%;
+    background:radial-gradient(circle,rgba(217,164,65,.3),transparent 70%);
+  }
+  .cover .warn-icon{
+    position:absolute;right:60px;bottom:60px;font-size:130px;color:rgba(255,255,255,.14);
+    font-weight:900;letter-spacing:-4px;
+  }
+
+  /* ===== Chapter cover ===== */
+  .chapter{
+    background:linear-gradient(120deg,#1d3557 0%,#c34a72 100%);
+    color:#fff;justify-content:center;
+  }
+  .chapter .num{font-size:120px;font-weight:800;color:rgba(255,255,255,.2);line-height:1;}
+  .chapter h1{font-size:44px;margin-top:-26px;font-weight:700;letter-spacing:2px;}
+  .chapter .desc{margin-top:26px;font-size:18px;color:rgba(255,255,255,.85);max-width:760px;line-height:1.9;}
+  .chapter .items{margin-top:30px;display:flex;flex-direction:column;gap:10px;}
+  .chapter .items span{
+    background:rgba(255,255,255,.12);border-left:4px solid var(--gold);
+    padding:10px 20px;border-radius:0 8px 8px 0;font-size:16px;width:fit-content;
+  }
+
+  /* ===== Common ===== */
+  .slide-head{display:flex;align-items:center;gap:16px;margin-bottom:22px;flex-shrink:0;}
+  .slide-head .idx{
+    background:var(--navy);color:#fff;font-weight:700;font-size:15px;
+    padding:7px 14px;border-radius:8px;letter-spacing:1px;white-space:nowrap;
+  }
+  .slide-head .idx.pink{background:var(--accent);}
+  .slide-head h2{font-size:27px;color:var(--navy);font-weight:700;}
+  .slide-head .en{font-size:13px;color:var(--muted);letter-spacing:2px;margin-top:4px;}
+
+  .grid{display:grid;gap:18px;}
+  .g2{grid-template-columns:1fr 1fr;}
+  .g3{grid-template-columns:repeat(3,1fr);}
+  .g4{grid-template-columns:repeat(4,1fr);}
+  .g5{grid-template-columns:repeat(5,1fr);}
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:20px 22px;box-shadow:0 2px 10px rgba(29,53,87,.05);
+  }
+  .card h3{font-size:17.5px;color:var(--navy);margin-bottom:11px;display:flex;align-items:center;gap:10px;}
+  .card h3 .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);flex-shrink:0;}
+  .card ul{list-style:none;display:flex;flex-direction:column;gap:8px;}
+  .card ul li{
+    position:relative;padding-left:18px;font-size:14px;line-height:1.7;color:#3c4658;
+  }
+  .card ul li::before{
+    content:"";position:absolute;left:0;top:9px;width:7px;height:7px;
+    border-radius:2px;background:var(--blue);transform:rotate(45deg);
+  }
+  .card p{font-size:14px;line-height:1.8;color:#3c4658;}
+
+  .callout{
+    background:linear-gradient(120deg,#1d3557,#2a6db5);color:#fff;border-radius:14px;
+    padding:18px 24px;font-size:15px;line-height:1.9;box-shadow:0 6px 18px rgba(29,53,87,.22);
+  }
+  .callout b{color:#ffd98a;}
+  .callout.warn{background:linear-gradient(120deg,#8a3a52,#c04a72);}
+  .callout.good{background:linear-gradient(120deg,#1f6b4d,#2e9e6b);}
+
+  .pill{
+    display:inline-block;background:var(--card);border:1.5px solid var(--line);
+    padding:4px 13px;border-radius:999px;margin:3px 4px;font-size:14px;color:#3c4658;
+  }
+  .pill.blue{border-color:var(--blue);background:var(--blue-light);color:var(--blue);}
+  .pill.pink{border-color:var(--accent);background:#fdeef3;color:#c04a72;}
+  .pill.gold{border-color:var(--gold);background:#fdf6e7;color:#a87b23;}
+  .pill.gray{color:var(--muted);}
+
+  .chain{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;justify-content:center;}
+  .chain .node{
+    background:#fff;border:1.5px solid var(--line);border-radius:10px;
+    padding:10px 16px;font-size:14px;color:var(--navy);font-weight:600;
+    display:flex;align-items:center;text-align:center;box-shadow:0 2px 8px rgba(29,53,87,.05);
+    line-height:1.5;
+  }
+  .chain .node.hl{border-color:var(--accent);background:#fdeef3;color:#c04a72;}
+  .chain .node.start{border-color:var(--navy);background:var(--navy);color:#fff;}
+  .chain .arr{
+    display:flex;align-items:center;padding:0 8px;color:var(--blue);
+    font-weight:800;font-size:17px;
+  }
+
+  .vs-row{display:flex;gap:14px;align-items:stretch;}
+  .vs-row .bad,.vs-row .good{
+    flex:1;border-radius:12px;padding:14px 18px;font-size:14px;line-height:1.8;
+  }
+  .vs-row .bad{background:#fdebeb;border:1px solid #f3c1c1;color:#a33a3a;}
+  .vs-row .good{background:#e9f7f1;border:1px solid #bfe5d4;color:#1f6b4d;}
+  .vs-row .tagline{font-weight:700;margin-bottom:6px;font-size:13px;letter-spacing:2px;}
+  .vs-row .bad .tagline{color:var(--red);}
+  .vs-row .good .tagline{color:var(--green);}
+
+  .steps{display:flex;flex-direction:column;gap:11px;}
+  .step{
+    display:flex;gap:16px;background:#fff;border:1px solid var(--line);
+    border-radius:12px;padding:14px 18px;align-items:flex-start;
+  }
+  .step .no{
+    width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;font-size:16px;
+  }
+  .step .no.pink{background:var(--accent);}
+  .step .body{flex:1;}
+  .step .body h4{font-size:16px;color:var(--navy);margin-bottom:4px;}
+  .step .body p{font-size:13.5px;line-height:1.7;color:#3c4658;}
+
+  .table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 10px rgba(29,53,87,.06);font-size:13.5px;}
+  .table th{background:var(--navy);color:#fff;padding:11px 14px;text-align:left;letter-spacing:1px;font-size:14px;}
+  .table td{padding:10px 14px;border-bottom:1px solid var(--line);line-height:1.65;color:#3c4658;vertical-align:top;}
+  .table tr:last-child td{border-bottom:none;}
+  .table tr:nth-child(even) td{background:#f8fafd;}
+  .table td b{color:var(--navy);}
+  .table td.cat{font-weight:700;color:var(--accent);white-space:nowrap;}
+
+  .big-quote{
+    text-align:center;font-size:26px;font-weight:700;color:var(--navy);
+    padding:26px 18px;line-height:1.75;
+  }
+  .big-quote span{background:linear-gradient(transparent 65%,#ffe3a9 65%);}
+  .quote-box{
+    background:#fff;border:1px solid var(--line);border-left:5px solid var(--gold);
+    border-radius:0 14px 14px 0;padding:16px 22px;font-size:14.5px;line-height:2;color:#3c4658;
+    box-shadow:0 2px 10px rgba(29,53,87,.05);
+  }
+  .quote-box .src{font-size:12.5px;color:var(--muted);letter-spacing:2px;margin-bottom:8px;font-weight:700;}
+  .quote-box.blue{border-left-color:var(--blue);}
+  .quote-box.pink{border-left-color:var(--accent);}
+
+  /* checklist */
+  .check{list-style:none;display:flex;flex-direction:column;gap:7px;}
+  .check li{
+    font-size:13.5px;color:#3c4658;padding-left:24px;position:relative;line-height:1.6;
+  }
+  .check li::before{
+    content:"";position:absolute;left:0;top:4px;width:13px;height:13px;
+    border:1.5px solid var(--blue);border-radius:3px;background:#fff;
+  }
+
+  /* SOP number card */
+  .sop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+  .sop{
+    background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;
+    display:flex;gap:12px;align-items:flex-start;box-shadow:0 2px 8px rgba(29,53,87,.05);
+  }
+  .sop .no{
+    width:32px;height:32px;border-radius:9px;background:var(--navy);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0;font-size:15px;
+  }
+  .sop:nth-child(odd) .no{background:var(--accent);}
+  .sop h4{font-size:15px;color:var(--navy);margin-bottom:3px;}
+  .sop p{font-size:12.5px;color:var(--muted);line-height:1.6;}
+
+  /* toc */
+  .toc{display:flex;flex-direction:column;gap:14px;max-width:1040px;}
+  .toc-item{
+    display:flex;gap:22px;background:#fff;border:1px solid var(--line);border-radius:14px;
+    padding:15px 26px;align-items:center;box-shadow:0 2px 10px rgba(29,53,87,.05);
+  }
+  .toc-item .no{
+    font-size:32px;font-weight:800;color:#d7e3f2;line-height:1;flex-shrink:0;width:58px;
+  }
+  .toc-item h3{font-size:17px;color:var(--navy);margin-bottom:3px;}
+  .toc-item p{font-size:13px;color:var(--muted);line-height:1.6;}
+
+  /* nav */
+  .navbar{
+    position:fixed;left:0;right:0;bottom:0;height:52px;background:#fff;
+    border-top:1px solid var(--line);display:flex;align-items:center;
+    padding:0 24px;gap:18px;z-index:99;box-shadow:0 -2px 10px rgba(29,53,87,.06);
+  }
+  .navbar .btn{
+    background:var(--navy);color:#fff;border:none;padding:8px 22px;border-radius:8px;
+    font-size:14px;cursor:pointer;font-family:inherit;transition:.2s;
+  }
+  .navbar .btn:hover{background:var(--blue);}
+  .navbar .btn:disabled{background:#c6cfd9;cursor:not-allowed;}
+  .navbar .pager{font-size:14px;color:var(--muted);min-width:90px;text-align:center;}
+  .navbar .progress{flex:1;height:6px;background:#e6ecf4;border-radius:3px;overflow:hidden;}
+  .navbar .progress .bar{height:100%;background:linear-gradient(90deg,var(--blue),var(--accent));width:0;transition:.3s;border-radius:3px;}
+  .navbar .hint{font-size:12px;color:#a5b0c2;white-space:nowrap;}
+
+  @media print{
+    body{overflow:visible;}
+    .slide{display:flex !important;position:relative;inset:auto;width:100%;height:auto;page-break-after:always;min-height:100vh;}
+    .navbar{display:none;}
+  }
+  @media (max-width:900px){
+    .slide{padding:28px 22px 76px;}
+    .g2,.g3,.g4,.g5{grid-template-columns:1fr;}
+    .sop-grid{grid-template-columns:1fr;}
+    .cover h1{font-size:36px;}
+    .chapter h1{font-size:30px;}
+    .chapter .num{font-size:80px;}
+    .table{font-size:12px;}
+    .table th,.table td{padding:8px;}
+    .vs-row{flex-direction:column;}
+  }
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+<!-- ========== 1 封面 ========== -->
+<section class="slide cover">
+  <div class="deco"></div><div class="deco2"></div>
+  <div class="warn-icon">讲</div>
+  <div class="brand-tag">ONLY · 城市号主播培训</div>
+  <h1>第三阶段 · 讲款能力<br><span style="color:#ffd98a;">从「介绍」到「销售」</span></h1>
+  <h2>让消费者听懂 · 觉得和自己有关 · 愿意下单</h2>
+  <div class="sub">
+    <span class="chip">直播间第一印象</span>
+    <span class="chip">讲款九步 SOP</span>
+    <span class="chip">分品类讲款</span>
+    <span class="chip">六大自主练习</span>
+  </div>
+</section>
+
+<!-- ========== 2 阶段目标 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx pink">阶段目标</div>
+    <div><h2>这一阶段，你要跨越的一步</h2><div class="en">STAGE GOALS</div></div>
+  </div>
+  <div class="grid g2" style="margin-bottom:18px;">
+    <div class="card">
+      <h3><span class="dot"></span>三个阶段的递进</h3>
+      <div class="chain" style="margin-bottom:10px;">
+        <span class="node">第一阶段<br><small style="color:var(--muted);font-weight:400;">认识品牌</small></span><span class="arr">→</span>
+        <span class="node">第二阶段<br><small style="color:var(--muted);font-weight:400;">认识商品</small></span><span class="arr">→</span>
+        <span class="node hl">第三阶段<br><small style="color:#c04a72;font-weight:400;">把商品卖出去</small></span>
+      </div>
+      <p><b>讲款不是把商品卡上的信息念一遍。</b>真正的讲款能力，是能够回答消费者心里的这几个问题：</p>
+      <div style="margin-top:10px;">
+        <span class="pill blue">这是什么？</span>
+        <span class="pill blue">为什么值得买？</span>
+        <span class="pill blue">好在哪里？</span>
+        <span class="pill blue">适合我吗？</span>
+        <span class="pill blue">我应该怎么买？</span>
+        <span class="pill blue">现在为什么要买？</span>
+      </div>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>一款商品讲下来，要完成两件事</h3>
+      <div class="quote-box" style="margin-bottom:12px;"><div class="src">听众链路</div>把商品讲清楚 → 让消费者听懂 → 让消费者觉得和自己有关 → 最后愿意下单</div>
+      <div class="quote-box pink"><div class="src">表达链路</div>讲产品 → 讲价值 → 讲人群 → 讲场景 → 讲搭配 → 讲购买理由</div>
+    </div>
+  </div>
+  <div class="callout"><b>本阶段主题：</b>先让消费者想看（第一印象），再让消费者想买（讲款能力）。</div>
+</section>
+
+<!-- ========== 3 目录 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx">目录</div>
+    <div><h2>本阶段课程结构</h2><div class="en">CONTENTS</div></div>
+  </div>
+  <div class="toc">
+    <div class="toc-item"><div class="no">01</div><div><h3>直播间第一印象：先让消费者想看，再让消费者想买</h3><p>镜头形象 / 上播前自检 / 穿搭准备 / 配饰 / 画面干净 / 衣服状态 / 镜头检查 SOP</p></div></div>
+    <div class="toc-item"><div class="no">02</div><div><h3>基础讲款结构：统一讲款 SOP</h3><p>九步结构：开场抓人 → 商品定位 → 核心卖点 → 细节展示 → 上身效果 → 适合人群 → 搭配 → 价格 → 成交推动 + 完整示范</p></div></div>
+    <div class="toc-item"><div class="no">03</div><div><h3>不同品类讲款训练</h3><p>外套 / 毛呢羊毛 / 牛仔裤 / 连衣裙 / 半裙 / 衬衫 / 针织 / 内搭</p></div></div>
+    <div class="toc-item"><div class="no">04</div><div><h3>讲款能力的三个层级 + 五个不要</h3><p>商品介绍 → 卖点表达 → 销售型讲款；避开五个常见错误</p></div></div>
+    <div class="toc-item"><div class="no">05</div><div><h3>自主练习：把一件商品真正讲明白</h3><p>30秒卖点提炼 / 1分钟商品定位 / 3分钟完整讲款 / 随机人群应对 / 消费者追问 / 一衣三讲</p></div></div>
+    <div class="toc-item"><div class="no">06</div><div><h3>完成标准</h3><p>五层能力标准 + 最终自测 + 最后一句话</p></div></div>
+  </div>
+</section>
+
+<!-- ========== 4 01-1 核心认知 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx">01 · 一</div>
+    <div><h2>先理解：直播间是一个视觉消费场景</h2><div class="en">FIRST IMPRESSIONS</div></div>
+  </div>
+  <div class="card" style="margin-bottom:16px;">
+    <p>消费者进入直播间的<b>第一秒</b>，首先看到的不是你的卖点，而是<b>你这个人、你的穿搭、你的状态和整个直播间画面</b>。一个合格的主播，不是「开播以后才开始进入状态」，而是从出现在镜头里的那一刻开始，就应该是一个有购买欲望的状态。</p>
+  </div>
+  <div class="card" style="margin-bottom:16px;">
+    <h3><span class="dot"></span>消费者的视觉链路</h3>
+    <div class="chain">
+      <span class="node start">画面舒服</span><span class="arr">→</span>
+      <span class="node">主播好看</span><span class="arr">→</span>
+      <span class="node">衣服好看</span><span class="arr">→</span>
+      <span class="node">想继续看</span><span class="arr">→</span>
+      <span class="node">开始听你讲</span><span class="arr">→</span>
+      <span class="node hl">产生购买欲望</span>
+    </div>
+  </div>
+  <div class="grid g2">
+    <div class="card">
+      <h3><span class="dot"></span>主播第一刻就应该是「美的」</h3>
+      <p>这里的「美」不要求多漂亮，而是：<b>干净、利落、有精神、有状态、有审美。</b></p>
+      <div class="vs-row" style="margin-top:10px;">
+        <div class="bad"><div class="tagline">✗ 不能有的心态</div>「今天先随便播，反正消费者主要看衣服。」</div>
+      </div>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>主播要形成的习惯</h3>
+      <p>消费者看到的是：<b>主播穿着这件衣服是什么效果。</b>如果主播自己都没把这套衣服穿出好看的感觉，消费者很难建立购买欲望。</p>
+      <div class="callout warn" style="margin-top:10px;font-size:14px;">心态不是「我要去上班了」，而是「<b>我要进入镜头了</b>」。每天先问：「消费者打开直播间第一眼，愿不愿意继续看我？」</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 5 01-2 上播前30秒自检 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx">01 · 二</div>
+    <div><h2>上播前，先看一遍自己的「镜头形象」</h2><div class="en">30-SECOND SELF CHECK</div></div>
+  </div>
+  <div class="callout" style="margin-bottom:16px;">不要坐到直播间就直接开播。开播前至少给自己 <b>30 秒</b>，从<b>消费者的视角</b>看自己：打开直播画面，问自己三个问题——</div>
+  <div class="grid g3" style="margin-bottom:16px;">
+    <div class="card">
+      <h3><span class="dot"></span>① 我今天好看吗？</h3>
+      <div class="vs-row">
+        <div class="bad"><div class="tagline">✗ 不是问</div>「妆化了吗？」</div>
+        <div class="good"><div class="tagline">✓ 而是问</div>「如果我是消费者，我愿意继续看这个人吗？」</div>
+      </div>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>② 头发好不好看？</h3>
+      <ul>
+        <li>有没有碎发乱飞</li>
+        <li>刘海是不是挡脸</li>
+        <li>头发有没有塌</li>
+        <li>侧面看是否凌乱</li>
+        <li>穿某些衣服时是否需要扎起来</li>
+      </ul>
+      <p style="margin-top:8px;"><b>头发是整体造型的一部分。</b></p>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>③ 衣服好不好看？</h3>
+      <ul>
+        <li>衣服有没有褶皱</li>
+        <li>肩线是不是歪的 / 领口是不是翻折</li>
+        <li>有没有穿反、穿错</li>
+        <li>袖口乱不乱 / 下摆有没有堆在一起</li>
+        <li>裤子褶皱 / 裤脚有没有整理好</li>
+      </ul>
+    </div>
+  </div>
+  <div class="vs-row">
+    <div class="good"><div class="tagline">✓ 希望消费者的第一反应</div>「这件衣服好漂亮。」</div>
+    <div class="bad"><div class="tagline">✗ 而不是</div>「怎么这么皱？」——<b>不要穿着皱皱巴巴的衣服去卖衣服。</b></div>
+  </div>
+</section>
+
+<!-- ========== 6 01-3 主动换搭配 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx">01 · 三</div>
+    <div><h2>自己觉得不好看的搭配，要主动换</h2><div class="en">OWN THE LOOK</div></div>
+  </div>
+  <div class="card" style="margin-bottom:16px;">
+    <h3><span class="dot"></span>直播过程中，随时可能出现这些直觉</h3>
+    <div class="grid g2" style="margin-top:6px;">
+      <div class="quote-box pink"><div class="src">发现这些 → 不要硬播</div>「这个搭配不好看。」「这件衣服配这个内搭不好看。」「这个颜色搭起来很奇怪。」</div>
+      <div class="quote-box blue"><div class="src">发现这些 → 调整 / 换掉</div>「这条裤子把我的比例压矮了。」「这件外套里面搭这个颜色很脏。」</div>
+    </div>
+  </div>
+  <div class="grid g2">
+    <div class="card">
+      <h3><span class="dot"></span>为什么不能等运营提醒</h3>
+      <p>主播不能一直等运营告诉自己「今天穿什么」——<b>主播自己就是离镜头最近的人。</b></p>
+      <p style="margin-top:8px;">直播间不是静态商品图，消费者看到的是「衣服穿在一个真实的人身上是什么样」。</p>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>要具备的能力</h3>
+      <div class="callout warn">基本的<b>自我审美判断能力</b>——发现问题，主动换、重新调整、换掉，不等别人指出。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 7 01-4 提前想好怎么穿 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx">01 · 四</div>
+    <div><h2>上班之前，就想好「今天怎么穿」</h2><div class="en">PLAN YOUR OOTD</div></div>
+  </div>
+  <div class="grid g2" style="margin-bottom:16px;">
+    <div class="card">
+      <h3><span class="dot"></span>确定顺序</h3>
+      <div class="chain vert" style="align-items:center;">
+        <span class="node start">今天的主推商品</span><span class="arr">↓</span>
+        <span class="node">今天的整体风格</span><span class="arr">↓</span>
+        <span class="node">内搭 → 下装 → 鞋子 → 配饰</span><span class="arr">↓</span>
+        <span class="node">发型 → 妆容</span>
+      </div>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>两个提前想好的例子</h3>
+      <div class="quote-box" style="margin-bottom:10px;"><div class="src">今天主推 · 秋季羊毛衫</div>羊毛衫 + 九分牛仔裤 + 乐福鞋 + 金属耳饰</div>
+      <div class="quote-box"><div class="src">今天主推 · 女性化连衣裙</div>连衣裙 + 短外套 + 小耳环 + 简单项链</div>
+    </div>
+  </div>
+  <div class="callout"><b>服装主播尤其注意：</b>穿搭本身就是你的工作内容——不要到了直播间才开始想「今天穿什么」。</div>
+</section>
+
+<!-- ========== 8 01-5 配饰 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx">01 · 五</div>
+    <div><h2>学会用配饰，完成最后 10% 的造型</h2><div class="en">ACCESSORIES</div></div>
+  </div>
+  <div class="grid g2" style="margin-bottom:16px;">
+    <div class="card">
+      <h3><span class="dot"></span>可以适当使用</h3>
+      <div>
+        <span class="pill pink">耳环</span><span class="pill pink">项链</span><span class="pill pink">手表</span>
+        <span class="pill pink">腰带</span><span class="pill pink">包</span><span class="pill pink">发饰</span>
+        <span class="pill pink">眼镜</span><span class="pill pink">丝巾</span>
+      </div>
+      <p style="margin-top:14px;">主播不应该只关注<b>衣服本身</b>——很多时候，一套穿搭差的不是衣服，而是<b>没有完成最后 10% 的造型</b>。</p>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>配饰的使用原则</h3>
+      <div class="callout good">配饰不一定要抢眼，但要让消费者觉得——<b>「这一身是搭过的」。</b></div>
+      <p style="margin-top:12px;">消费者对「会穿的主播」天然更有信任感：她会认为你推荐的搭配，也是认真想过的。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 9 01-6 镜头里的自己 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx">01 · 六</div>
+    <div><h2>随时关注「镜头里的自己」</h2><div class="en">WATCH THE MONITOR</div></div>
+  </div>
+  <div class="callout" style="margin-bottom:16px;">直播过程中，不是只有消费者在看主播——主播自己也应该<b>随时观察监控画面</b>。</div>
+  <div class="grid g3" style="margin-bottom:16px;">
+    <div class="card">
+      <h3><span class="dot"></span>表情</h3>
+      <ul><li>面无表情 / 皱眉 / 撇嘴</li><li>翻白眼 / 表情疲惫</li><li>眼神飘忽</li></ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>姿态</h3>
+      <ul><li>驼背 / 含胸 / 塌肩</li><li>站姿歪斜 / 一直低头</li><li>一直摸头发</li></ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>衣服</h3>
+      <ul><li>衣领翻起来 / 衣服歪了</li><li>裤腰没整理 / 褶皱越来越明显</li><li>配饰位置跑掉</li></ul>
+    </div>
+  </div>
+  <div class="vs-row">
+    <div class="bad"><div class="tagline">✗ 不要觉得</div>「应该没人注意。」</div>
+    <div class="good"><div class="tagline">✓ 正确动作</div>直播间是一个持续曝光的环境——发现问题，<b>马上调整</b>。</div>
+  </div>
+</section>
+
+<!-- ========== 10 01-7 画面干净 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx">01 · 七</div>
+    <div><h2>画面必须「干净」</h2><div class="en">CLEAN FRAME</div></div>
+  </div>
+  <div class="grid g2" style="margin-bottom:16px;">
+    <div class="card">
+      <h3><span class="dot"></span>背景里不能出现的东西</h3>
+      <div>
+        <span class="pill gray">纸箱</span><span class="pill gray">塑料袋</span><span class="pill gray">水杯</span>
+        <span class="pill gray">私人物品</span><span class="pill gray">衣架</span><span class="pill gray">杂物</span>
+        <span class="pill gray">乱放的衣服</span><span class="pill gray">工具</span><span class="pill gray">充电线</span>
+      </div>
+      <p style="margin-top:12px;">消费者的注意力非常有限——这些都会影响画面的整体观感。</p>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>处理三原则</h3>
+      <div class="steps">
+        <div class="step"><div class="no">1</div><div class="body"><p><b>能挪走的 → 挪走</b></p></div></div>
+        <div class="step"><div class="no">2</div><div class="body"><p><b>不能挪走的 → 挡住</b></p></div></div>
+        <div class="step"><div class="no">3</div><div class="body"><p><b>不能挡住的 → 调整机位</b></p></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="callout warn">
+    <b>不要想着</b>「这些东西不影响卖货」——消费者可能不会明确说「因为背景有一个纸箱，所以我不买」，但它会影响整个直播间给人的<b>专业度、舒适度和购买氛围</b>。原则：镜头里不应该出现与销售无关的杂物。
+  </div>
+</section>
+
+<!-- ========== 11 01-8 衣服本身的状态 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx">01 · 八</div>
+    <div><h2>服装主播尤其要注意「衣服本身的状态」</h2><div class="en">GARMENT CONDITION</div></div>
+  </div>
+  <div class="callout warn" style="margin-bottom:16px;"><b>你卖的是衣服。</b>衣服的状态，本身就是商品展示的一部分——这是非常容易被忽略的问题。</div>
+  <div class="grid g3">
+    <div class="card">
+      <h3><span class="dot"></span>上装</h3>
+      <ul><li>有没有皱</li><li>肩线是否平整</li><li>领口是否平整</li><li>袖口有没有翻折</li><li>下摆有没有卷</li></ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>裤子</h3>
+      <ul><li>裤腿有没有明显褶皱</li><li>裤脚有没有卷</li><li>腰部有没有堆积</li><li>前裆有没有异常褶皱</li><li>侧面线条是否顺</li></ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>裙子</h3>
+      <ul><li>裙摆有没有压皱</li><li>腰线是否清楚</li><li>裙身有没有不必要的堆积</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 12 01-9 SOP ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx">01 · 九</div>
+    <div><h2>把「镜头检查」变成固定 SOP</h2><div class="en">PRE-LIVE CHECKLIST</div></div>
+  </div>
+  <div class="grid g4" style="margin-bottom:16px;">
+    <div class="card">
+      <h3><span class="dot"></span>人</h3>
+      <ul class="check"><li>妆容完整</li><li>头发整理好</li><li>精神状态好</li><li>表情自然</li><li>没有明显碎发</li></ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>穿</h3>
+      <ul class="check"><li>今天搭配已提前确定</li><li>衣服平整</li><li>领口、袖口、下摆整理好</li><li>裤子 / 裙子无明显褶皱</li><li>鞋子、配饰与整体协调</li></ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>镜头</h3>
+      <ul class="check"><li>自己在镜头里好看</li><li>正面比例正常</li><li>侧面效果正常</li><li>美颜参数自然</li><li>美体没有导致衣服变形</li><li>画面光线正常</li></ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>场</h3>
+      <ul class="check"><li>背景干净</li><li>杂物已挪走 / 挡住</li><li>地面整洁</li><li>无与直播无关物品进入主要画面</li><li>商品陈列整齐</li></ul>
+    </div>
+  </div>
+  <div class="callout warn">
+    <b>最后问自己三个问题（消费者视角）：</b>① 我愿意停留吗？② 我觉得这套衣服好看吗？③ 我有购买这套穿搭的欲望吗？——<b>只要有一个答案是「没有」，先调整，再开播。</b>
+  </div>
+</section>
+
+<!-- ========== 13 01-10 最终意识 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx">01 · 十</div>
+    <div><h2>最终要形成的意识</h2><div class="en">THE MINDSET</div></div>
+  </div>
+  <div class="vs-row" style="margin-bottom:18px;">
+    <div class="bad"><div class="tagline">主播不是</div>「穿着公司的衣服来直播的人。」</div>
+    <div class="good"><div class="tagline">而是</div>「通过自己，把消费者想象中的 ONLY 穿出来的人。」</div>
+  </div>
+  <div class="card" style="margin-bottom:16px;">
+    <h3><span class="dot"></span>消费者的心理路径</h3>
+    <div class="chain">
+      <span class="node start">「这个主播穿得很好看」</span><span class="arr">→</span>
+      <span class="node hl">「她身上的这件衣服我也想看看」</span><span class="arr">→</span>
+      <span class="node">愿意停留 → 听讲 → 购买</span>
+    </div>
+    <p style="margin-top:14px;">消费者可能不会记住你刚才说了什么，但会记住你给他留下的<b>整体印象</b>——所以主播自己就是直播间<b>最重要的视觉素材</b>。</p>
+  </div>
+  <div class="callout good"><b>本节结论：</b>讲款之前，先把「人」做好；讲款过程中，再把「衣服」讲好。人好看 → 画面舒服 → 衣服好看 → 消费者愿意停留 → 愿意听讲 → 产生购买欲望。</div>
+</section>
+
+<!-- ========== 14 02-1 什么叫会讲款 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx pink">02 · 一</div>
+    <div><h2>什么叫「会讲款」？</h2><div class="en">INTRODUCING VS SELLING</div></div>
+  </div>
+  <div class="callout" style="margin-bottom:16px;">先问自己一个问题：<b>「如果我给你一件衣服，你会怎么介绍？」</b></div>
+  <div class="grid g2" style="margin-bottom:16px;">
+    <div class="card">
+      <h3><span class="dot"></span>很多主播的第一反应（介绍商品）</h3>
+      <div class="quote-box" style="border-left-color:var(--red);"><div class="src" style="color:var(--red);">✗ 介绍商品 · 我有什么</div>「这是一件秋季新款衬衫，面料是 100% 棉，有三个颜色，版型比较宽松，售价 299 元。」</div>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>直播销售需要的（销售型讲款）</h3>
+      <div class="quote-box"><div class="src">✓ 销售商品 · 对你有什么用</div>「姐妹们，如果你衣柜里经常出现一个问题——衣服很多，但是每天都不知道穿什么，这种基础款衬衫其实特别值得备一件。它不是那种只能单穿的衬衫，今天我给大家搭牛仔裤是通勤，换一条半裙就是比较女性化的感觉，天气再冷一点，里面叠一件打底，外面套大衣也可以。所以它真正解决的不是『缺一件衬衫』，而是让你衣柜里多一个很好搭的基础单品。」</div>
+    </div>
+  </div>
+  <div class="callout"><b>两者最大的区别：</b>介绍商品是在说「我有什么」；销售商品是在说「我的商品有什么 → 对你有什么用 → 为什么你需要 → 怎么买」。</div>
+</section>
+
+<!-- ========== 15 02-2 SOP总览 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx pink">02 · 二</div>
+    <div><h2>统一讲款 SOP：九步结构</h2><div class="en">THE 9-STEP SOP</div></div>
+  </div>
+  <div class="sop-grid" style="margin-bottom:16px;">
+    <div class="sop"><div class="no">①</div><div><h4>开场抓人</h4><p>先解决「为什么我要听？」</p></div></div>
+    <div class="sop"><div class="no">②</div><div><h4>商品定位</h4><p>一句话说清「这是什么」</p></div></div>
+    <div class="sop"><div class="no">③</div><div><h4>核心卖点</h4><p>不「报卖点」，要「讲价值」</p></div></div>
+    <div class="sop"><div class="no">④</div><div><h4>细节展示</h4><p>让消费者「看见」</p></div></div>
+    <div class="sop"><div class="no">⑤</div><div><h4>上身效果</h4><p>「衣服」变成「我穿是什么样」</p></div></div>
+    <div class="sop"><div class="no">⑥</div><div><h4>适合人群</h4><p>学会「判断人」</p></div></div>
+    <div class="sop"><div class="no">⑦</div><div><h4>搭配</h4><p>不只卖「一件衣服」</p></div></div>
+    <div class="sop"><div class="no">⑧</div><div><h4>价格</h4><p>不要只报数字</p></div></div>
+    <div class="sop"><div class="no">⑨</div><div><h4>成交推动</h4><p>最后一定要「收口」</p></div></div>
+  </div>
+  <div class="grid g2">
+    <div class="callout"><b>九字口诀：</b>抓 → 定 → 卖 → 展 → 穿 → 人 → 搭 → 价 → 成</div>
+    <div class="callout warn"><b>训练要求：</b>前期不要自己发挥，先把结构练熟，再逐渐形成自己的讲款风格。</div>
+  </div>
+</section>
+
+<!-- ========== 16 02-3 开场抓人 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx pink">02 · 三</div>
+    <div><h2>第 1 步 · 开场抓人</h2><div class="en">HOOK FIRST</div></div>
+  </div>
+  <div class="vs-row" style="margin-bottom:16px;">
+    <div class="bad"><div class="tagline">✗ 第一句话不要急着说</div>「这是一条 ONLY 新款牛仔裤……」</div>
+    <div class="good"><div class="tagline">✓ 先抓住</div>消费者的需求、痛点或者兴趣点——抖音消费者随时可能划走。</div>
+  </div>
+  <div class="grid g5" style="gap:12px;margin-bottom:16px;">
+    <div class="card"><h3><span class="dot"></span>痛点型</h3><p style="font-size:13px;">「小个子买裤子最容易踩的坑是什么？裤腰合适，裤长却永远差那么一点。」</p></div>
+    <div class="card"><h3><span class="dot"></span>人群型</h3><p style="font-size:13px;">「身高 160 左右、平时穿裤子容易显腿短的姐妹，今天这条一定要重点看。」</p></div>
+    <div class="card"><h3><span class="dot"></span>场景型</h3><p style="font-size:13px;">「如果你平时上班需要穿得利落，但又不想每天都穿得特别正式，这条裤子真的很好用。」</p></div>
+    <div class="card"><h3><span class="dot"></span>对比型</h3><p style="font-size:13px;">「这条不是普通的直筒裤，它最重要的一个设计，是把腿部线条重新做了一次调整。」</p></div>
+    <div class="card"><h3><span class="dot"></span>结果型</h3><p style="font-size:13px;">「想找一条不用天天想搭配、随便配件上衣就能出门的裤子，先把这一条看完。」</p></div>
+  </div>
+  <div class="callout"><b>训练要求：</b>拿到商品后先不讲产品信息，只练第一句话——每款商品至少写出：<b>需求型开场 1 句 + 人群型开场 1 句 + 痛点型开场 1 句</b>。</div>
+</section>
+
+<!-- ========== 17 02-4 商品定位 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx pink">02 · 四</div>
+    <div><h2>第 2 步 · 商品定位</h2><div class="en">ONE-LINE POSITIONING</div></div>
+  </div>
+  <div class="callout" style="margin-bottom:16px;"><b>定位公式：</b>品类 + 核心特点 + 核心人群 / 场景——不要把商品卡上的所有信息都念出来。</div>
+  <div class="grid g3" style="margin-bottom:16px;">
+    <div class="card"><h3><span class="dot"></span>牛仔裤</h3><p>「这是一条 ONLY 秋季九分直筒牛仔裤，重点就是给小个子女生做的利落九分长度和修饰腿型的直筒版型。」</p></div>
+    <div class="card"><h3><span class="dot"></span>羊毛衫</h3><p>「这是一件 100% 纯羊毛打底衫，核心就是轻薄、保暖，而且可以机洗，特别适合秋冬做内搭。」</p></div>
+    <div class="card"><h3><span class="dot"></span>西装</h3><p>「这是一件偏日常通勤的轻西装，不是传统那种很正式、很硬的西装，重点是既能上班穿，日常搭牛仔裤也不会显得太正式。」</p></div>
+  </div>
+  <div class="callout good"><b>判断标准：</b>主播讲完商品定位后，消费者应该马上知道——<b>这是什么 + 最大特点是什么 + 大概适合谁。</b></div>
+</section>
+
+<!-- ========== 18 02-5 核心卖点 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx pink">02 · 五</div>
+    <div><h2>第 3 步 · 核心卖点：不「报卖点」，要「讲价值」</h2><div class="en">SELL VALUE, NOT SPECS</div></div>
+  </div>
+  <div class="vs-row" style="margin-bottom:16px;">
+    <div class="bad"><div class="tagline">✗ 错误方式（产品信息）</div>「这款是 100% 纯羊毛，高支精纺，可以机洗，轻薄保暖。」</div>
+    <div class="good"><div class="tagline">✓ 但消费者会问</div>「所以呢？」——这些信息对我有什么用？</div>
+  </div>
+  <div class="card" style="margin-bottom:16px;">
+    <h3><span class="dot"></span>卖点转化公式</h3>
+    <div class="chain" style="margin-bottom:12px;">
+      <span class="node start">产品特征</span><span class="arr">→</span>
+      <span class="node">消费者利益</span><span class="arr">→</span>
+      <span class="node">消费者场景</span><span class="arr">→</span>
+      <span class="node hl">购买理由</span>
+    </div>
+    <div class="chain" style="font-size:13px;">
+      <span class="node">100% 纯羊毛</span><span class="arr">→</span>
+      <span class="node">保暖、柔软、质感</span><span class="arr">→</span>
+      <span class="node">贴身穿 / 内搭叠穿</span><span class="arr">→</span>
+      <span class="node hl">解决「保暖但不想臃肿」</span>
+    </div>
+  </div>
+  <div class="vs-row">
+    <div class="bad"><div class="tagline">✗ 产品信息</div>「这条裤子是九分裤。」</div>
+    <div class="good"><div class="tagline">✓ 讲出价值</div>「它特意做成九分长度，对小个子特别友好。很多女生不是腿短，而是裤子太长以后把脚踝完全盖住，整个人比例就容易被压住。九分长度把脚踝露出来，配一双小白鞋、乐福鞋或者短靴，视觉上会更利落。」</div>
+  </div>
+</section>
+
+<!-- ========== 19 02-6 细节展示 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx pink">02 · 六</div>
+    <div><h2>第 4 步 · 细节展示：让消费者「看见」</h2><div class="en">SHOW THE DETAILS</div></div>
+  </div>
+  <div class="grid g2" style="margin-bottom:16px;">
+    <div class="card">
+      <h3><span class="dot"></span>细节展示四步（以腰头为例）</h3>
+      <div class="steps">
+        <div class="step"><div class="no pink">①</div><div class="body"><p><b>讲哪里：</b>「大家看一下这条裤子的腰头。」</p></div></div>
+        <div class="step"><div class="no pink">②</div><div class="body"><p><b>展示细节：</b>「这里是做了这种××设计。」</p></div></div>
+        <div class="step"><div class="no pink">③</div><div class="body"><p><b>解释作用：</b>「所以穿起来不会像普通硬牛仔一样勒在腰上。」</p></div></div>
+        <div class="step"><div class="no pink">④</div><div class="body"><p><b>回到消费者：</b>「如果你平时久坐、比较在意腰部舒适度，这个细节就比较实用。」</p></div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>⚠ 不要「展示了，但没解释」</h3>
+      <div class="vs-row" style="margin-bottom:12px;">
+        <div class="bad"><div class="tagline">✗ 反例</div>「大家看一下我们的袖口。」然后主播展示 5 秒——消费者不知道<b>看什么</b>。</div>
+      </div>
+      <div class="quote-box"><div class="src">✓ 正确方式</div>「大家看一下袖口，这里不是普通的直袖，我们做了一个微微收口的设计。这样穿起来手腕的位置会更利落，尤其是外面再叠穿一件大衣，不容易显得袖子特别拖沓。」</div>
+      <p style="margin-top:10px;">展示手段：<b>拿近 → 拉伸 → 翻面 → 转身 → 摸面料 → 展示细节</b>。女装是视觉商品，讲到一个卖点就要让消费者看到。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 20 02-7 上身效果 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx pink">02 · 七</div>
+    <div><h2>第 5 步 · 上身效果：把「衣服」变成「我穿是什么样」</h2><div class="en">ON-BODY SHOWCASE</div></div>
+  </div>
+  <div class="callout warn" style="margin-bottom:16px;"><b>本质：</b>消费者购买服装，脑子里想的其实是——<b>「如果是我穿，会是什么效果？」</b>所以主播必须主动告诉他。</div>
+  <div class="grid g4">
+    <div class="card"><h3><span class="dot"></span>① 正面</h3><p>「大家先看正面，整体是比较利落的。」</p></div>
+    <div class="card"><h3><span class="dot"></span>② 侧面</h3><p>「侧面可以看到，它不会特别贴着腰腹，身材有一点肉感的姐妹也不会特别暴露。」</p></div>
+    <div class="card"><h3><span class="dot"></span>③ 背面</h3><p>「大家看一下后面，臀胯这里是有一定空间的，所以不会完全贴在身上。」</p></div>
+    <div class="card"><h3><span class="dot"></span>④ 动态</h3><p>「我现在坐一下、走两步，大家看一下活动的时候会不会卡。」</p></div>
+  </div>
+</section>
+
+<!-- ========== 21 02-8 适合人群 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx pink">02 · 八</div>
+    <div><h2>第 6 步 · 适合人群：学会「判断人」</h2><div class="en">WHO IS IT FOR</div></div>
+  </div>
+  <div class="vs-row" style="margin-bottom:16px;">
+    <div class="bad"><div class="tagline">✗ 没有销售价值</div>「这款适合所有姐妹。」——没有任何一件女装真正适合所有人。</div>
+    <div class="good"><div class="tagline">✓ 学会判断</div>身高 · 身材 · 腿型 · 风格 · 场景，讲完商品后给出<b>具体人群建议</b>。</div>
+  </div>
+  <div class="grid g5" style="gap:12px;">
+    <div class="card"><h3><span class="dot"></span>身高</h3><p style="font-size:13px;">「150–160 左右的小个子可以重点看。」</p></div>
+    <div class="card"><h3><span class="dot"></span>身材</h3><p style="font-size:13px;">「如果您是梨形身材，重点看臀胯的位置。」</p></div>
+    <div class="card"><h3><span class="dot"></span>腿型</h3><p style="font-size:13px;">「大腿比较有肉、小腿相对细的，这种直筒版型会比较友好。」</p></div>
+    <div class="card"><h3><span class="dot"></span>风格</h3><p style="font-size:13px;">「喜欢干净、利落、不太甜的风格，这款会比较适合。」</p></div>
+    <div class="card"><h3><span class="dot"></span>场景</h3><p style="font-size:13px;">「上班、日常通勤、周末逛街都可以穿。」</p></div>
+  </div>
+</section>
+
+<!-- ========== 22 02-9 搭配 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx pink">02 · 九</div>
+    <div><h2>第 7 步 · 搭配：不要只卖「一件衣服」</h2><div class="en">SELL THE SOLUTION</div></div>
+  </div>
+  <div class="vs-row" style="margin-bottom:16px;">
+    <div class="bad"><div class="tagline">✗</div>「这条裤子非常好看，大家可以买。」</div>
+    <div class="good"><div class="tagline">✓</div>「这条裤子我给大家准备了至少三种搭法。」</div>
+  </div>
+  <div class="grid g3" style="margin-bottom:16px;">
+    <div class="card"><h3><span class="dot"></span>搭配① 通勤</h3><p>九分直筒裤 + 衬衫 + 西装</p></div>
+    <div class="card"><h3><span class="dot"></span>搭配② 日常</h3><p>九分直筒裤 + 针织衫 + 小白鞋</p></div>
+    <div class="card"><h3><span class="dot"></span>搭配③ 秋冬</h3><p>九分直筒裤 + 羊毛打底 + 大衣 / 短外套</p></div>
+  </div>
+  <div class="callout good"><b>意识：</b>直播间不是卖单品，而是在卖一套解决方案——消费者最终发现，买的不是一条裤子，而是<b>一个可以反复使用的衣柜单品</b>。</div>
+</section>
+
+<!-- ========== 23 02-10 价格 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx pink">02 · 十</div>
+    <div><h2>第 8 步 · 价格：不要只报数字</h2><div class="en">PRICE THE VALUE</div></div>
+  </div>
+  <div class="vs-row" style="margin-bottom:16px;">
+    <div class="bad"><div class="tagline">✗ 错误</div>「这条裤子今天 199 元。」——消费者听完没有理由购买。</div>
+    <div class="good"><div class="tagline">✓ 正确逻辑</div>原本价值 / 正常价格 → 当前价格 → 为什么现在值得买</div>
+  </div>
+  <div class="quote-box">
+    <div class="src">完整价格表达示范（结合平台真实活动信息讲述）</div>
+    「姐妹们，ONLY 大家都知道，线下牛仔裤很少有 450 块钱以下的，而且平时也很少打折，正常都是两件才 85 折。大家看我手里的吊牌，原价 549！今天直播间福利价直接做到 309，基本五折！新客姐妹点个关注，再领 10 块钱优惠券，到手只要 299！549 到手 299，直接省了 250 块钱！这 250 块钱拿去吃顿饭、再买件衣服都够了。喜欢这个版型、尺码合适的姐妹别犹豫！」
+  </div>
+  <div class="callout warn" style="margin-top:14px;"><b>合规提醒：</b>以上数字为示例格式——直播时必须使用真实的吊牌价、活动价和优惠机制，不得虚构原价或夸大折扣。</div>
+</section>
+
+<!-- ========== 24 02-11 成交推动 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx pink">02 · 十一</div>
+    <div><h2>第 9 步 · 成交推动：最后一定要「收口」</h2><div class="en">CLOSE THE DEAL</div></div>
+  </div>
+  <div class="callout warn" style="margin-bottom:16px;"><b>很多主播的问题：</b>讲得很好，但不成交——因为讲完以后没有告诉消费者<b>下一步做什么</b>。</div>
+  <div class="grid g4" style="gap:14px;">
+    <div class="card"><h3><span class="dot"></span>① 引导看尺码</h3><p>「身高体重在评论区告诉我，我帮大家看尺码。」</p></div>
+    <div class="card"><h3><span class="dot"></span>② 引导看颜色</h3><p>「喜欢基础百搭的选蓝色，想要更有秋冬感的可以看深色。」</p></div>
+    <div class="card"><h3><span class="dot"></span>③ 引导下单</h3><p>「确定尺码的姐妹可以直接拍，尺码不确定的先别急，我帮大家一个个看。」</p></div>
+    <div class="card"><h3><span class="dot"></span>④ 制造合理紧迫感</h3><p>「目前直播间这个活动库存确实有限。还在纠结颜色的姐妹，我建议大家先把自己的尺码确定下来，再选颜色。尺码合适先拍，颜色咱们再慢慢纠结，别到最后颜色挑好了，尺码没了！」</p></div>
+  </div>
+  <div class="callout good" style="margin-top:14px;"><b>原则：</b>紧迫感必须基于真实库存和活动情况——「合理」才有信任，「编造」只会流失。</div>
+</section>
+
+<!-- ========== 25 02-12 完整示范上 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx pink">02 · 十二</div>
+    <div><h2>完整讲款示范（上）：①–④</h2><div class="en">FULL DEMO · PART 1</div></div>
+  </div>
+  <div class="callout" style="margin-bottom:14px;">以 <b>ONLY 九分直筒牛仔裤</b> 为例。不要背这段话——要理解它<b>为什么这么讲</b>。</div>
+  <div class="steps">
+    <div class="step"><div class="no">①</div><div class="body"><h4>开场抓人</h4><p>「身高 160 左右的姐妹先别划走，如果你买牛仔裤经常遇到一个问题——腰围合适但是裤长总是拖地，这条你一定要看。」</p></div></div>
+    <div class="step"><div class="no">②</div><div class="body"><h4>商品定位</h4><p>「今天这条是 ONLY 秋季九分直筒牛仔裤，重点就是九分长度 + 直筒版型，针对的就是小个子女生和比较在意腿型修饰的姐妹。」</p></div></div>
+    <div class="step"><div class="no">③</div><div class="body"><h4>核心卖点</h4><p>「它最重要的不是简单做短，而是把裤子的整体比例重新调整了。九分长度把脚踝露出来，视觉上不会把整条腿完全盖住；直筒裤腿从大腿往下基本保持比较利落的线条，所以对腿型有一点肉感的姐妹会更友好。」</p></div></div>
+    <div class="step"><div class="no">④</div><div class="body"><h4>细节展示</h4><p>「大家看一下这里，裤子的前面线条是有设计调整的。我给大家近一点看，再看一下侧面。大家可以注意这里的线条，它不是完全横着切过去，而是通过线条让腿部视觉更修长。」</p></div></div>
+  </div>
+</section>
+
+<!-- ========== 26 02-12 完整示范下 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx pink">02 · 十二</div>
+    <div><h2>完整讲款示范（下）：⑤–⑨</h2><div class="en">FULL DEMO · PART 2</div></div>
+  </div>
+  <div class="steps">
+    <div class="step"><div class="no">⑤</div><div class="body"><h4>上身效果</h4><p>「我现在给大家看正面、侧面和背面。正面比较利落，侧面不会特别贴腿，后面臀胯这里也有一定空间。大家如果是梨形身材，重点看一下这里。」</p></div></div>
+    <div class="step"><div class="no">⑥</div><div class="body"><h4>适合人群</h4><p>「小个子、梨形、大腿有一点肉感的姐妹可以重点看。尤其是平时穿普通长裤容易压身高的，九分长度会更友好。」</p></div></div>
+    <div class="step"><div class="no">⑦</div><div class="body"><h4>搭配</h4><p>「上面可以搭一件衬衫，通勤直接穿；换成针织衫就是比较日常的感觉；天气再冷一点，外面套大衣或者短外套都可以。」</p></div></div>
+    <div class="step"><div class="no">⑧</div><div class="body"><h4>价格</h4><p>「这条大家看一下现在直播间的活动价格，ONLY 线下牛仔裤大家平时也比较了解，今天直播间是××元。」</p></div></div>
+    <div class="step"><div class="no">⑨</div><div class="body"><h4>成交推动</h4><p>「身高 160 左右、平时就缺一条秋季基础牛仔裤的姐妹，可以重点看这一条。尺码不确定的把身高体重发在评论区，我帮大家判断；确定尺码的可以直接拍。」</p></div></div>
+  </div>
+</section>
+
+<!-- ========== 27 03-1 外套+毛呢 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx pink">03 · 品类一</div>
+    <div><h2>外套 &amp; 毛呢 / 羊毛类</h2><div class="en">OUTERWEAR & WOOL</div></div>
+  </div>
+  <div class="grid g2">
+    <div class="card">
+      <h3><span class="dot"></span>外套</h3>
+      <p><b>消费者最关心：</b>好不好搭？显不显胖？肩宽能不能穿？长度怎么样？保暖吗？</p>
+      <p style="margin:8px 0;"><b>讲款重点：</b>版型 → 肩型 → 长度 → 面料 → 保暖 → 搭配</p>
+      <p><b>必须展示：</b>正面 / 侧面 / 背面 / 肩线 / 袖长 / 衣长 / 扣起来 &amp; 敞开穿 / 内搭厚薄</p>
+      <div class="vs-row" style="margin-top:10px;">
+        <div class="bad"><div class="tagline">✗ 消费者说肩宽，不能只答</div>「肩宽也可以穿。」</div>
+        <div class="good"><div class="tagline">✓ 而要说</div>「我建议您重点看肩线。如果肩线比较自然，没有额外横向扩张，通常会更友好。我给您展示一下这款的肩线位置。」</div>
+      </div>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>毛呢 / 羊毛类</h3>
+      <p><b>核心关注：</b>成分 → 保暖 → 厚度 → 手感 → 起球 → 掉毛 → 洗护 → 质感</p>
+      <div class="vs-row" style="margin-top:10px;">
+        <div class="bad"><div class="tagline">✗ 例如 100% 羊毛，不要只说</div>「100% 纯羊毛。」——它的价值是什么？</div>
+      </div>
+      <div class="quote-box" style="margin-top:10px;"><div class="src">✓ 要继续讲</div>「它是 100% 纯羊毛，大家选择羊毛类产品的时候，除了看是不是羊毛，也要看实际穿着和护理体验。这款做了可机洗处理，所以相对于传统需要手洗或者干洗的羊毛产品，日常打理会方便很多。」</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 28 03-2 牛仔裤 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx pink">03 · 品类二</div>
+    <div><h2>牛仔裤</h2><div class="en">DENIM</div></div>
+  </div>
+  <div class="grid g2" style="margin-bottom:16px;">
+    <div class="card">
+      <h3><span class="dot"></span>核心关注 &amp; 身材判断</h3>
+      <p><b>核心关注：</b>版型 → 腿型 → 腰部 → 弹性 → 长度 → 水洗 → 搭配</p>
+      <p style="margin-top:8px;"><b>主播一定要学会判断：</b></p>
+      <div style="margin-top:6px;">
+        <span class="pill blue">小个子</span><span class="pill blue">梨形</span><span class="pill blue">苹果型</span>
+        <span class="pill blue">大腿粗</span><span class="pill blue">小腿粗</span><span class="pill blue">O 型腿</span><span class="pill blue">X 型腿</span>
+      </div>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>重点训练：不要把「显瘦」当万能卖点</h3>
+      <div class="vs-row">
+        <div class="bad"><div class="tagline">✗ 不要说</div>「这条裤子非常显瘦。」</div>
+        <div class="good"><div class="tagline">✓ 要说</div>「它主要是通过直筒 / 微喇的裤腿线条去弱化腿部的横向视觉，所以如果您是大腿比较有肉、小腿相对细的身材，可以重点看这个版型。」</div>
+      </div>
+    </div>
+  </div>
+  <div class="callout"><b>规律：</b>牛仔裤是身材问题最集中的品类——判断身材 → 指到具体位置 → 给出视觉原理，才算讲透一条裤子。</div>
+</section>
+
+<!-- ========== 29 03-3 连衣裙+半裙 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx pink">03 · 品类三</div>
+    <div><h2>连衣裙 &amp; 半身裙</h2><div class="en">DRESSES & SKIRTS</div></div>
+  </div>
+  <div class="grid g2">
+    <div class="card">
+      <h3><span class="dot"></span>连衣裙</h3>
+      <p><b>核心关注：</b>肩 → 胸 → 腰 → 臀 → 裙长 → 领型 → 腰线</p>
+      <p style="margin-top:8px;">消费者买连衣裙，最关注的其实是：<b>穿上以后身材比例怎么样。</b></p>
+      <p style="margin-top:8px;"><b>训练：</b>让主播分别回答——小个子适合吗？大胸适合吗？腰腹有肉适合吗？梨形身材适合吗？通勤能不能穿？</p>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>半身裙</h3>
+      <p><b>核心关注：</b>腰围 → 臀围 → 裙长 → 裙摆 → 胯部视觉 → 搭配</p>
+      <div class="quote-box" style="margin-top:10px;"><div class="src">尤其要讲 · A 字裙</div>消费者问「这件衣服的腰线在哪里？」——<br>「裙子从哪里开始放量？」「腰部相对收一点，从胯部往下逐渐放开，所以视觉上会把腰和臀之间的比例拉开。」</div>
+      <div class="quote-box blue" style="margin-top:10px;"><div class="src">包臀裙</div>「它会更强调臀胯曲线，喜欢修身效果的姐妹可以看；如果您更希望修饰胯部，可以考虑其他版型。」</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 30 03-4 衬衫+针织+内搭 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx pink">03 · 品类四</div>
+    <div><h2>衬衫 · 针织 · 内搭</h2><div class="en">SHIRTS · KNITS · BASE LAYERS</div></div>
+  </div>
+  <div class="grid g3">
+    <div class="card">
+      <h3><span class="dot"></span>衬衫</h3>
+      <p><b>核心关注：</b>面料 → 领型 → 肩型 → 松量 → 透不透 → 是否容易皱 → 搭配</p>
+      <div class="vs-row" style="margin-top:10px;flex-direction:column;gap:8px;">
+        <div class="bad"><div class="tagline">✗ 避免</div>「这件衬衫特别百搭。」——怎么百搭？</div>
+        <div class="good"><div class="tagline">✓ 必须继续说</div>「可以单穿、塞进裤子、敞开当外套，天气冷一点还可以作为内搭叠穿，所以它的使用场景比较多。」</div>
+      </div>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>针织</h3>
+      <p><b>核心关注：</b>柔软度 → 厚薄 → 弹性 → 贴身感 → 起球 → 洗护 → 领型</p>
+      <div class="vs-row" style="margin-top:10px;flex-direction:column;gap:8px;">
+        <div class="bad"><div class="tagline">✗ 被问「会不会起球」不要说</div>「绝对不起球。」</div>
+        <div class="good"><div class="tagline">✓ 而应该说</div>「针织类产品在长期摩擦下都有可能出现起球，尤其是腋下、袖口这些高摩擦位置。日常穿着和洗护方式都会影响起球情况，我们重点看它本身的纱线、成分和织法。」</div>
+      </div>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>内搭</h3>
+      <p><b>核心关注：</b>轻薄 → 保暖 → 透不透 → 扎不扎 → 贴不贴身 → 叠穿</p>
+      <div class="quote-box" style="margin-top:10px;"><div class="src">例如 · 羊毛内搭</div>「大家买秋冬内搭最怕两件事：一是厚，穿完外套整个身体显得很臃肿；二是难打理。这件的重点就是轻薄、保暖，同时做了机洗处理，所以它比较适合作为秋冬高频内搭。」</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 31 三个层级 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx pink">04 · 一</div>
+    <div><h2>讲款能力的三个层级</h2><div class="en">3 LEVELS</div></div>
+  </div>
+  <div class="grid g3" style="margin-bottom:16px;">
+    <div class="card">
+      <h3><span class="dot"></span>Level 1 · 商品介绍</h3>
+      <div class="quote-box" style="border-left-color:var(--red);"><div class="src">只能说明</div>「这是一条九分直筒牛仔裤，棉质面料，有蓝色和黑色。」</div>
+      <p style="margin-top:10px;">→ 认识商品。</p>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>Level 2 · 卖点表达</h3>
+      <div class="quote-box"><div class="src">说明</div>「这条裤子是九分长度，对小个子比较友好；直筒版型能够修饰腿型。」</div>
+      <p style="margin-top:10px;">→ 理解商品。</p>
+    </div>
+    <div class="card" style="border:2px solid var(--accent);">
+      <h3><span class="dot"></span>Level 3 · 销售型讲款 ★</h3>
+      <div class="quote-box pink"><div class="src">说明</div>「如果你身高 160 左右，平时穿普通牛仔裤经常觉得裤长压身高，这条可以重点看。它不是简单把裤子做短，而是通过九分长度和直筒裤腿重新调整比例。尤其是大腿有一点肉感的姐妹，可以看一下我侧面的效果。上面搭衬衫可以通勤，搭针织衫就是日常，秋冬外面套大衣也可以。」</div>
+      <p style="margin-top:10px;">→ <b>能够把商品卖出去。主播最终要达到的是 Level 3。</b></p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 32 五个不要 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx pink">04 · 二</div>
+    <div><h2>主播讲款的「五个不要」</h2><div class="en">5 DON'TS</div></div>
+  </div>
+  <div class="steps">
+    <div class="step"><div class="no pink">1</div><div class="body"><h4>不要只背商品卡</h4><p>「面料××，成分××，颜色××……」——消费者不是来听商品数据库的。</p></div></div>
+    <div class="step"><div class="no pink">2</div><div class="body"><h4>不要连续堆卖点</h4><p>「纯羊毛、高支、轻薄、保暖、柔软、透气、可机洗……」要变成：<b>卖点 → 好处 → 场景</b>。</p></div></div>
+    <div class="step"><div class="no pink">3</div><div class="body"><h4>不要只说「显瘦、显高、百搭」</h4><p>这些词说多了没有信息量——一定要继续回答「<b>为什么</b>？」</p></div></div>
+    <div class="step"><div class="no pink">4</div><div class="body"><h4>不要所有人都说「适合」</h4><p>不要：「微胖适合。」要：「如果您是腰腹有肉，重点看这里；如果是胯宽，重点看这里。」</p></div></div>
+    <div class="step"><div class="no pink">5</div><div class="body"><h4>不要讲完就结束</h4><p>讲款最后一定要「给建议 + 给动作」：「小个子重点看。」「梨形重点看。」「尺码不确定评论区告诉我。」「确定尺码的直接拍。」</p></div></div>
+  </div>
+</section>
+
+<!-- ========== 33 自练总则 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx pink">05 · 总则</div>
+    <div><h2>自主练习：把一件商品真正讲明白</h2><div class="en">SELF-TRAINING RULES</div></div>
+  </div>
+  <div class="grid g2" style="margin-bottom:16px;">
+    <div class="card">
+      <h3><span class="dot"></span>自练原则</h3>
+      <p>不要一开始就追求「说得漂亮」，先确保：</p>
+      <div class="chain" style="margin-top:10px;font-size:13px;">
+        <span class="node">信息准确</span><span class="arr">→</span>
+        <span class="node">逻辑完整</span><span class="arr">→</span>
+        <span class="node">卖点清楚</span><span class="arr">→</span>
+        <span class="node">能联系消费者</span><span class="arr">→</span>
+        <span class="node hl">推动成交</span>
+      </div>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>必须录下来看</h3>
+      <p>每次练习都直接打开手机录下来，不要只在脑子里想。很多主播自己觉得「讲得挺顺」，录下来才发现：</p>
+      <ul style="margin-top:8px;">
+        <li>说了很多，但没有重点</li>
+        <li>一直重复同一个卖点</li>
+        <li>只会介绍商品，不会讲消费者价值</li>
+        <li>身材建议比较空</li>
+        <li>讲完以后没有成交动作</li>
+        <li>语气像背商品卡</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout"><b>六大练习：</b>30 秒卖点提炼 → 1 分钟商品定位 → 3 分钟完整讲款 → 随机人群应对 → 消费者追问模拟 → 同一件商品换 3 种讲法。完成、录音录像、自己复盘。</div>
+</section>
+
+<!-- ========== 34 练习一二 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx pink">05 · 练习一 / 二</div>
+    <div><h2>30 秒卖点提炼 &amp; 1 分钟商品定位</h2><div class="en">EXERCISE 1 & 2</div></div>
+  </div>
+  <div class="grid g2">
+    <div class="card">
+      <h3><span class="dot"></span>练习一 · 30 秒卖点提炼</h3>
+      <p><b>材料：</b>只允许看商品名称、面料 / 成分、版型、3 个核心卖点。</p>
+      <p style="margin-top:6px;"><b>要求：</b>30 秒准备，30 秒内讲完「这件衣服真正值得消费者买的地方」。</p>
+      <div class="vs-row" style="margin-top:10px;flex-direction:column;gap:8px;">
+        <div class="bad"><div class="tagline">✗ 不合格</div>「这是一件 100% 羊毛衫，轻薄、保暖、柔软，而且可以机洗。」——只是把信息念出来，没有解释为什么重要。</div>
+        <div class="good"><div class="tagline">✓ 合格</div>「这件羊毛衫我认为最值得讲三个点：第一是 100% 纯羊毛，穿起来有羊毛本身的质感；第二是轻薄，秋冬做内搭不会特别臃肿；第三是可以机洗，相比传统羊毛需要手洗或者干洗的产品，日常打理会方便很多。」</div>
+      </div>
+      <p style="margin-top:8px;font-size:12.5px;color:var(--muted);">自检：3 个核心卖点？讲了对消费者有什么用？有没有重复？有没有把不重要的也念了？30 秒内讲完？</p>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>练习二 · 1 分钟商品定位</h3>
+      <p><b>要求：</b>1 分钟准备，1 分钟内讲清 4 件事：</p>
+      <div class="chain" style="margin:10px 0;font-size:13px;">
+        <span class="node">① 这是什么</span><span class="arr">→</span>
+        <span class="node">② 最大特点</span><span class="arr">→</span>
+        <span class="node">③ 适合什么人</span><span class="arr">→</span>
+        <span class="node hl">④ 解决什么问题</span>
+      </div>
+      <p><b>表达公式：</b>这是一件____，最大的特点是____，比较适合____的人，主要解决____的问题。</p>
+      <div class="quote-box" style="margin-top:10px;"><div class="src">示例</div>「这是一条 ONLY 秋季九分直筒牛仔裤，最大的特点是九分长度加直筒版型，比较适合小个子、以及比较在意腿型修饰的姐妹，主要解决普通牛仔裤裤长过长、穿起来容易压身高的问题。」</div>
+      <p style="margin-top:8px;font-size:12.5px;color:var(--muted);">自检：前 10 秒说清这是什么？有明确人群？有消费者痛点？听完能马上判断「是不是我要找的」？</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 35 练习三 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx pink">05 · 练习三</div>
+    <div><h2>3 分钟完整讲款</h2><div class="en">EXERCISE 3</div></div>
+  </div>
+  <div class="grid g2" style="gap:12px;">
+    <div class="step"><div class="no">1</div><div class="body"><h4>开场抓人</h4><p>「身高 160 左右、平时穿牛仔裤总觉得裤长压身高的姐妹，这条先不要划走。」</p></div></div>
+    <div class="step"><div class="no">2</div><div class="body"><h4>商品定位</h4><p>「这是 ONLY 秋季九分直筒牛仔裤，核心就是九分长度和直筒版型。」</p></div></div>
+    <div class="step"><div class="no">3</div><div class="body"><h4>核心卖点</h4><p>「九分长度不是简单把裤子做短，而是重新调整了整体比例，对小个子会更加友好。」</p></div></div>
+    <div class="step"><div class="no">4</div><div class="body"><h4>细节展示</h4><p>「大家看一下这里的腰头……」「我给大家把面料拉近一点……」「大家看一下侧面的裤腿线条……」</p></div></div>
+    <div class="step"><div class="no">5</div><div class="body"><h4>上身效果</h4><p>正面 → 侧面 → 背面 → 动态：「大家看侧面，这里不会完全贴着腿，所以如果您大腿有一点肉感，可以重点看这个位置。」</p></div></div>
+    <div class="step"><div class="no">6</div><div class="body"><h4>适合人群</h4><p>不说「所有姐妹都可以穿」：「小个子可以重点看；梨形姐妹重点看臀胯位置；如果您大腿比较有肉，这个直筒版型也可以重点考虑。」</p></div></div>
+    <div class="step"><div class="no">7</div><div class="body"><h4>搭配（≥2 种场景）</h4><p>「上班可以搭衬衫和西装；平时出门搭针织衫和小白鞋就可以。」</p></div></div>
+    <div class="step"><div class="no">8</div><div class="body"><h4>价格</h4><p>讲清 原价 / 日常价格 → 当前活动价 → 当前优惠，不要只说「今天 299」。</p></div></div>
+  </div>
+  <div class="callout warn" style="margin-top:12px;"><b>第 9 步成交推动（必须）：</b>「尺码不确定的姐妹把身高体重发在评论区，我帮大家看；已经确定尺码的可以直接拍。」——<b>录完回看，重点检查 11 项</b>：开场吸引力 / 定位清楚 / 卖点转化 / 细节展示 / 正侧背展示 / 具体人群 / 搭配 / 价格 / 成交动作 / 像不像背稿 / 有没有一句话重复很多遍。</div>
+</section>
+
+<!-- ========== 36 练习四五六 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx pink">05 · 练习四 / 五 / 六</div>
+    <div><h2>随机人群应对 · 消费者追问 · 一衣三讲</h2><div class="en">EXERCISE 4 / 5 / 6</div></div>
+  </div>
+  <div class="grid g3">
+    <div class="card">
+      <h3><span class="dot"></span>练习四 · 随机人群应对</h3>
+      <p>同一件商品，随机抽一个画像，<b>30 秒内</b>回答：适不适合？为什么？重点看哪个位置？建议怎么搭？</p>
+      <ul style="margin-top:8px;">
+        <li>画像①：155cm / 梨形身材</li>
+        <li>画像②：160cm / 腰腹有肉</li>
+        <li>画像③：168cm / 大胸</li>
+        <li>画像④：150cm / 腿粗</li>
+        <li>画像⑤：165cm / 通勤需求</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>练习五 · 消费者追问模拟</h3>
+      <p>真实直播间里，消费者不会按你的流程提问。讲完商品后，随机给自己一个问题：</p>
+      <p style="margin-top:6px;font-size:13px;color:var(--muted);">「我 158，100 斤穿什么码？」「梨形能穿吗？」「会不会显胖？」「会不会起球？」「这个价格为什么这么贵？」「我喜欢黑色，但是我的尺码没了怎么办？」「这个和你刚才那条有什么区别？」</p>
+      <div class="quote-box" style="margin-top:8px;font-size:13px;"><div class="src">回答结构</div>先回答问题 → 再补充专业建议 → 最后自然回到商品成交。<br>例：「梨形能穿吗？」不是只答「可以」，而是「可以重点看一下，梨形姐妹主要看臀胯位置。我给大家转一下侧面……如果您比较在意胯部，可以搭一件稍微长一点的上衣，把比例调整一下。」</div>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>练习六 · 一件商品换 3 种讲法</h3>
+      <p>不要形成固定模板化话术——同一件商品，分别从三个角度讲：</p>
+      <div class="quote-box" style="margin-top:8px;font-size:13px;"><div class="src">痛点型</div>「裤子腰合适、裤长却总是不合适的小个子姐妹，可以重点看这一条。」</div>
+      <div class="quote-box" style="margin-top:8px;font-size:13px;"><div class="src">人群型</div>「155–160 左右、比较在意腿部比例的姐妹，可以重点看。」</div>
+      <div class="quote-box" style="margin-top:8px;font-size:13px;"><div class="src">场景型</div>「如果你秋天需要一条上班、周末都能穿的基础牛仔裤，这条利用率会比较高。」</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 37 完成标准 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx pink">06 · 完成标准</div>
+    <div><h2>五层能力标准 + 最终自测</h2><div class="en">MASTERY CHECKLIST</div></div>
+  </div>
+  <div class="card" style="margin-bottom:16px;">
+    <h3><span class="dot"></span>五层递进</h3>
+    <div class="chain" style="font-size:13.5px;">
+      <span class="node">第一层<br>认识<br><small style="color:var(--muted);font-weight:400;">知道是什么</small></span><span class="arr">→</span>
+      <span class="node">第二层<br>理解<br><small style="color:var(--muted);font-weight:400;">知道好在哪</small></span><span class="arr">→</span>
+      <span class="node">第三层<br>转化<br><small style="color:var(--muted);font-weight:400;">知道对消费者有什么用</small></span><span class="arr">→</span>
+      <span class="node">第四层<br>判断<br><small style="color:var(--muted);font-weight:400;">知道谁适合</small></span><span class="arr">→</span>
+      <span class="node hl">第五层<br>销售<br><small style="color:#c04a72;font-weight:400;">卖给合适的人</small></span>
+    </div>
+  </div>
+  <div class="vs-row" style="margin-bottom:16px;">
+    <div class="bad"><div class="tagline">✗ 这一阶段不是要求</div>「把话术背下来。」</div>
+    <div class="good"><div class="tagline">✓ 而是要求做到</div>30 秒提炼卖点 → 1 分钟商品定位 → 3 分钟完整讲款 → 随机回答消费者问题。</div>
+  </div>
+  <div class="callout good">
+    <b>最终自测：</b>拿到一件完全陌生的商品，5 分钟内独立完成完整讲款，并且做到——不看稿、不照商品卡念、不重复堆卖点，能自然讲清楚商品价值和购买理由。做到这一点，你就从「会介绍衣服」进入了「<b>会销售衣服</b>」。
+  </div>
+</section>
+
+<!-- ========== 38 结尾 ========== -->
+<section class="slide" style="justify-content:center;">
+  <div class="big-quote" style="margin-bottom:30px;">
+    不要想着「我要把这件衣服<span>介绍清楚</span>」，<br>
+    而要想着「如果我是消费者，我买这件衣服之前<span>最想知道什么</span>」。
+  </div>
+  <div class="callout good" style="max-width:880px;margin:0 auto;font-size:17px;line-height:2.1;">
+    主播真正的讲款能力，不是记住多少卖点，而是能不能把一件衣服的商品价值，<b>翻译成消费者听得懂、觉得有用、愿意购买的理由。</b>
+  </div>
+  <p style="text-align:center;margin-top:34px;color:var(--muted);font-size:14px;letter-spacing:3px;">ONLY · 城市号主播培训 · 第三阶段｜讲款能力</p>
+</section>
+
+</div>
+
+<div class="navbar">
+  <button class="btn" id="prevBtn">上一页</button>
+  <span class="pager" id="pager">1 / 38</span>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <button class="btn" id="nextBtn">下一页</button>
+  <span class="hint">← → / 空格 翻页</span>
+</div>
+
+<script>
+  const slides=[...document.querySelectorAll('.slide')];
+  let cur=0;
+  const pager=document.getElementById('pager');
+  const bar=document.getElementById('bar');
+  const prevBtn=document.getElementById('prevBtn');
+  const nextBtn=document.getElementById('nextBtn');
+  function show(i){
+    if(i<0||i>=slides.length)return;
+    slides[cur].classList.remove('active');
+    cur=i;
+    slides[cur].classList.add('active');
+    slides[cur].scrollTop=0;
+    pager.textContent=(cur+1)+' / '+slides.length;
+    bar.style.width=((cur+1)/slides.length*100)+'%';
+    prevBtn.disabled=cur===0;
+    nextBtn.disabled=cur===slides.length-1;
+  }
+  prevBtn.onclick=()=>show(cur-1);
+  nextBtn.onclick=()=>show(cur+1);
+  document.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(cur+1);}
+    if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(cur-1);}
+    if(e.key==='Home')show(0);
+    if(e.key==='End')show(slides.length-1);
+  });
+  let sx=0;
+  document.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+  document.addEventListener('touchend',e=>{
+    const dx=e.changedTouches[0].clientX-sx;
+    if(dx<-50)show(cur+1);
+    if(dx>50)show(cur-1);
+  },{passive:true});
+  show(0);
+</script>
+<a href="./index.html" class="wb-back">&#9776; 课程目录</a>
+<style>
+  .wb-back{position:fixed;left:16px;bottom:64px;z-index:120;background:rgba(29,53,87,.9);color:#fff;font-size:12.5px;padding:6px 14px;border-radius:999px;text-decoration:none;font-family:"PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:1px;opacity:.7;transition:.2s;box-shadow:0 2px 8px rgba(29,53,87,.25);}
+  .wb-back:hover{opacity:1;background:#2a6db5;}
+  @media print{.wb-back{display:none;}}
+</style>
+</body>
+</html>

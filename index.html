@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ONLY 城市号主播培训 · 三阶段课程</title>
+<style>
+  :root{
+    --navy:#1d3557; --blue:#2a6db5; --blue-light:#e8f1fa;
+    --accent:#e0547a; --gold:#d9a441; --text:#2b3442; --muted:#6b7688;
+    --bg:#f7f9fc; --card:#ffffff; --line:#e3e9f2;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+    background:var(--bg); color:var(--text); -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1160px;margin:0 auto;padding:0 32px 80px;}
+
+  /* ===== Hero ===== */
+  .hero{
+    position:relative;overflow:hidden;border-radius:0 0 28px 28px;
+    background:linear-gradient(135deg,#16294a 0%,#1d3f6e 55%,#2a6db5 100%);
+    color:#fff;padding:76px 64px 68px;margin-bottom:52px;
+  }
+  .hero .deco{
+    position:absolute;right:-120px;bottom:-140px;width:440px;height:440px;border-radius:50%;
+    background:radial-gradient(circle,rgba(224,84,122,.32),transparent 70%);
+  }
+  .hero .deco2{
+    position:absolute;right:150px;top:-110px;width:300px;height:300px;border-radius:50%;
+    background:radial-gradient(circle,rgba(217,164,65,.26),transparent 70%);
+  }
+  .brand-tag{
+    display:inline-block;border:1px solid rgba(255,255,255,.5);
+    padding:6px 18px;border-radius:999px;font-size:14px;letter-spacing:4px;
+    margin-bottom:30px;position:relative;z-index:1;
+  }
+  .hero h1{
+    font-size:52px;font-weight:700;letter-spacing:2px;line-height:1.28;
+    position:relative;z-index:1;
+  }
+  .hero .sub{
+    font-size:19px;font-weight:400;margin-top:16px;letter-spacing:5px;
+    color:rgba(255,255,255,.82);position:relative;z-index:1;
+  }
+  .hero .flow{
+    margin-top:44px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    position:relative;z-index:1;
+  }
+  .hero .flow span{
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+    padding:8px 20px;border-radius:8px;font-size:15px;
+  }
+  .hero .flow i{color:rgba(255,255,255,.55);font-style:normal;font-size:16px;}
+
+  /* ===== Section title ===== */
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:26px;}
+  .sec-head h2{font-size:26px;color:var(--navy);font-weight:700;letter-spacing:1px;}
+  .sec-head .en{font-size:12px;color:var(--muted);letter-spacing:3px;}
+
+  /* ===== Cards ===== */
+  .stages{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .stage-card{
+    display:flex;flex-direction:column;background:var(--card);
+    border:1px solid var(--line);border-radius:16px;padding:28px 26px 22px;
+    text-decoration:none;color:inherit;transition:.25s;
+    box-shadow:0 2px 10px rgba(29,53,87,.05);
+  }
+  .stage-card:hover{
+    transform:translateY(-4px);border-color:#c3d6ee;
+    box-shadow:0 14px 32px rgba(29,53,87,.14);
+  }
+  .sc-top{display:flex;align-items:center;gap:16px;}
+  .sc-num{
+    font-size:40px;font-weight:800;color:var(--blue-light);line-height:1;
+    letter-spacing:-1px;
+  }
+  .sc-stage{font-size:13px;color:var(--accent);font-weight:600;letter-spacing:2px;}
+  .sc-name{font-size:25px;font-weight:700;color:var(--navy);margin-top:4px;letter-spacing:1px;}
+  .sc-sub{
+    margin-top:18px;font-size:13.5px;color:var(--blue);background:var(--blue-light);
+    border-radius:8px;padding:9px 14px;line-height:1.6;
+  }
+  .sc-desc{margin-top:16px;font-size:14px;line-height:1.85;color:#4e5969;flex:1;}
+  .sc-chips{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{
+    font-size:12px;color:#6b7688;border:1px solid var(--line);
+    border-radius:999px;padding:4px 12px;background:#fbfcfe;
+  }
+  .sc-foot{
+    margin-top:22px;padding-top:16px;border-top:1px solid var(--line);
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .sc-count{font-size:12.5px;color:var(--muted);letter-spacing:1px;}
+  .sc-go{font-size:14px;font-weight:600;color:var(--blue);}
+  .stage-card:hover .sc-go{color:var(--accent);}
+
+  /* ===== Footer ===== */
+  .foot{
+    margin-top:56px;padding-top:26px;border-top:1px solid var(--line);
+    display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
+    font-size:13px;color:var(--muted);letter-spacing:1px;
+  }
+  .foot .hint b{color:var(--navy);font-weight:600;}
+
+  @media (max-width:900px){
+    .wrap{padding:0 18px 60px;}
+    .hero{padding:52px 26px 46px;border-radius:0 0 20px 20px;margin-bottom:36px;}
+    .hero h1{font-size:33px;}
+    .hero .sub{font-size:15px;letter-spacing:3px;}
+    .stages{grid-template-columns:1fr;}
+    .sec-head h2{font-size:22px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="deco"></div><div class="deco2"></div>
+    <div class="brand-tag">ONLY &middot; 城市号主播培训</div>
+    <h1>三阶段课程</h1>
+    <div class="sub">认识品牌 &nbsp;&rarr;&nbsp; 认识商品 &nbsp;&rarr;&nbsp; 把商品卖出去</div>
+    <div class="flow">
+      <span>第一阶段 &middot; 品牌与账号认知</span><i>&rarr;</i>
+      <span>第二阶段 &middot; 商品基础</span><i>&rarr;</i>
+      <span>第三阶段 &middot; 讲款能力</span>
+    </div>
+  </div>
+
+  <div class="sec-head">
+    <h2>课程目录</h2>
+    <span class="en">CLICK TO START</span>
+  </div>
+
+  <div class="stages">
+    <a class="stage-card" href="./stage1.html">
+      <div class="sc-top">
+        <div class="sc-num">01</div>
+        <div class="sc-meta">
+          <div class="sc-stage">第一阶段</div>
+          <div class="sc-name">品牌与账号认知</div>
+        </div>
+      </div>
+      <div class="sc-sub">品牌认知 × 平台逻辑 × 直播基础</div>
+      <div class="sc-desc">在开播之前，先认识我们所服务的品牌、我们的账号定位，以及必须牢记的基础业务信息。</div>
+      <div class="sc-chips"><span class="chip">品牌与账号认知</span><span class="chip">平台及直播基础</span></div>
+      <div class="sc-foot">
+        <span class="sc-count">21 页课件</span>
+        <span class="sc-go">进入课程 &rarr;</span>
+      </div>
+    </a>
+    <a class="stage-card" href="./stage2.html">
+      <div class="sc-top">
+        <div class="sc-num">02</div>
+        <div class="sc-meta">
+          <div class="sc-stage">第二阶段</div>
+          <div class="sc-name">商品基础</div>
+        </div>
+      </div>
+      <div class="sc-sub">先学会「看懂衣服」 · 从商品信息到购买理由</div>
+      <div class="sc-desc">拿到一件陌生商品，即使没背过完整话术，也能通过观察、试穿和分析，把这件衣服讲清楚。</div>
+      <div class="sc-chips"><span class="chip">服装基础知识</span><span class="chip">卖点提炼</span><span class="chip">穿搭与连带</span><span class="chip">实操七步法</span></div>
+      <div class="sc-foot">
+        <span class="sc-count">36 页课件</span>
+        <span class="sc-go">进入课程 &rarr;</span>
+      </div>
+    </a>
+    <a class="stage-card" href="./stage3.html">
+      <div class="sc-top">
+        <div class="sc-num">03</div>
+        <div class="sc-meta">
+          <div class="sc-stage">第三阶段</div>
+          <div class="sc-name">讲款能力</div>
+        </div>
+      </div>
+      <div class="sc-sub">从「介绍」到「销售」 · 让消费者听懂并愿意下单</div>
+      <div class="sc-desc">讲款不是把商品卡上的信息念一遍，而是回答消费者心里真正在意的问题。</div>
+      <div class="sc-chips"><span class="chip">直播间第一印象</span><span class="chip">讲款九步 SOP</span><span class="chip">分品类讲款</span><span class="chip">六大自主练习</span></div>
+      <div class="sc-foot">
+        <span class="sc-count">38 页课件</span>
+        <span class="sc-go">进入课程 &rarr;</span>
+      </div>
+    </a>
+  </div>
+
+  <div class="foot">
+    <span>ONLY &middot; 城市号主播培训 &middot; 三阶段课程</span>
+    <span class="hint">每页课件内可用 <b>&larr; &rarr;</b> 或 <b>空格</b> 翻页，手机可左右滑动</span>
+  </div>
+</div>
+</body>
+</html>

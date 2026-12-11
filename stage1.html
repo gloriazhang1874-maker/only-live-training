@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ONLY 城市号主播培训 · 第一阶段｜基础认知</title>
+<style>
+  :root{
+    --navy:#1d3557;
+    --blue:#2a6db5;
+    --blue-light:#e8f1fa;
+    --denim:#3f6fb5;
+    --accent:#e0547a;
+    --gold:#d9a441;
+    --text:#2b3442;
+    --muted:#6b7688;
+    --bg:#f7f9fc;
+    --card:#ffffff;
+    --line:#e3e9f2;
+    --green:#2e9e6b;
+    --red:#d95050;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+    background:var(--bg);color:var(--text);overflow:hidden;
+  }
+  /* ===== Deck ===== */
+  .deck{position:relative;width:100vw;height:100vh;}
+  .slide{
+    position:absolute;inset:0;display:none;
+    flex-direction:column;padding:44px 64px 76px;
+    overflow-y:auto;background:var(--bg);
+  }
+  .slide.active{display:flex;animation:fadeIn .45s ease both;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+  .slide::-webkit-scrollbar{width:8px;}
+  .slide::-webkit-scrollbar-thumb{background:#c9d4e3;border-radius:4px;}
+
+  /* ===== Cover ===== */
+  .cover{
+    background:linear-gradient(135deg,#16294a 0%,#1d3f6e 55%,#2a6db5 100%);
+    color:#fff;justify-content:center;align-items:flex-start;
+  }
+  .cover .brand-tag{
+    display:inline-block;border:1px solid rgba(255,255,255,.5);
+    padding:6px 18px;border-radius:999px;font-size:15px;letter-spacing:4px;margin-bottom:34px;
+  }
+  .cover h1{font-size:56px;font-weight:700;letter-spacing:2px;line-height:1.25;}
+  .cover h2{font-size:26px;font-weight:400;margin-top:18px;color:rgba(255,255,255,.85);letter-spacing:6px;}
+  .cover .sub{margin-top:46px;display:flex;gap:14px;flex-wrap:wrap;}
+  .cover .chip{
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+    padding:8px 20px;border-radius:8px;font-size:15px;
+  }
+  .cover .deco{
+    position:absolute;right:-120px;bottom:-120px;width:460px;height:460px;border-radius:50%;
+    background:radial-gradient(circle,rgba(224,84,122,.35),transparent 70%);
+  }
+  .cover .deco2{
+    position:absolute;right:120px;top:-80px;width:280px;height:280px;border-radius:50%;
+    background:radial-gradient(circle,rgba(217,164,65,.28),transparent 70%);
+  }
+
+  /* ===== Chapter cover ===== */
+  .chapter{
+    background:linear-gradient(120deg,#1d3557 0%,#2a6db5 100%);
+    color:#fff;justify-content:center;
+  }
+  .chapter .num{font-size:120px;font-weight:800;color:rgba(255,255,255,.18);line-height:1;}
+  .chapter h1{font-size:44px;margin-top:-26px;font-weight:700;letter-spacing:2px;}
+  .chapter .desc{margin-top:26px;font-size:18px;color:rgba(255,255,255,.85);max-width:720px;line-height:1.9;}
+  .chapter .items{margin-top:30px;display:flex;flex-direction:column;gap:10px;}
+  .chapter .items span{
+    background:rgba(255,255,255,.12);border-left:4px solid var(--gold);
+    padding:10px 20px;border-radius:0 8px 8px 0;font-size:16px;width:fit-content;
+  }
+
+  /* ===== Common content styles ===== */
+  .slide-head{display:flex;align-items:center;gap:16px;margin-bottom:26px;flex-shrink:0;}
+  .slide-head .idx{
+    background:var(--navy);color:#fff;font-weight:700;font-size:16px;
+    padding:7px 14px;border-radius:8px;letter-spacing:1px;white-space:nowrap;
+  }
+  .slide-head h2{font-size:30px;color:var(--navy);font-weight:700;}
+  .slide-head .en{font-size:13px;color:var(--muted);letter-spacing:2px;margin-top:4px;}
+
+  .grid{display:grid;gap:18px;}
+  .g2{grid-template-columns:1fr 1fr;}
+  .g3{grid-template-columns:repeat(3,1fr);}
+  .g4{grid-template-columns:repeat(4,1fr);}
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:22px 24px;box-shadow:0 2px 10px rgba(29,53,87,.05);
+  }
+  .card h3{font-size:18px;color:var(--navy);margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+  .card h3 .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);flex-shrink:0;}
+  .card ul{list-style:none;display:flex;flex-direction:column;gap:9px;}
+  .card ul li{
+    position:relative;padding-left:18px;font-size:14.5px;line-height:1.75;color:#3c4658;
+  }
+  .card ul li::before{
+    content:"";position:absolute;left:0;top:10px;width:7px;height:7px;
+    border-radius:2px;background:var(--blue);transform:rotate(45deg);
+  }
+  .card p{font-size:14.5px;line-height:1.85;color:#3c4658;}
+
+  .tag{
+    display:inline-block;background:var(--blue-light);color:var(--blue);
+    font-size:13px;padding:3px 12px;border-radius:999px;margin-right:8px;font-weight:600;
+  }
+  .tag.pink{background:#fce9ef;color:var(--accent);}
+  .tag.gold{background:#faf1dd;color:#a97b1c;}
+
+  .callout{
+    background:linear-gradient(120deg,#1d3557,#2a6db5);color:#fff;border-radius:14px;
+    padding:22px 28px;font-size:16px;line-height:1.9;box-shadow:0 6px 18px rgba(29,53,87,.22);
+  }
+  .callout b{color:#ffd98a;}
+  .callout.warn{background:linear-gradient(120deg,#8a3a52,#c04a72);}
+  .callout.good{background:linear-gradient(120deg,#1f6b4d,#2e9e6b);}
+
+  .flow{display:flex;align-items:center;gap:0;flex-wrap:wrap;justify-content:center;margin:10px 0;}
+  .flow .node{
+    background:#fff;border:2px solid var(--blue);color:var(--navy);font-weight:600;
+    padding:12px 20px;border-radius:10px;font-size:15px;box-shadow:0 3px 8px rgba(42,109,181,.15);
+  }
+  .flow .node.hot{border-color:var(--accent);color:var(--accent);}
+  .flow .arrow{color:var(--blue);font-size:20px;padding:0 12px;font-weight:700;}
+
+  .kpi{
+    background:#fff;border-radius:14px;border-top:5px solid var(--blue);
+    padding:20px;box-shadow:0 2px 10px rgba(29,53,87,.06);border-left:1px solid var(--line);
+    border-right:1px solid var(--line);border-bottom:1px solid var(--line);
+  }
+  .kpi h4{font-size:20px;color:var(--navy);margin-bottom:8px;}
+  .kpi .en{font-size:12px;color:var(--muted);letter-spacing:1px;margin-bottom:10px;}
+  .kpi p{font-size:13.5px;line-height:1.75;color:#3c4658;}
+  .kpi .eg{
+    margin-top:10px;background:var(--blue-light);border-radius:8px;padding:8px 12px;
+    font-size:12.5px;color:var(--blue);line-height:1.6;
+  }
+  .kpi.pink{border-top-color:var(--accent);}
+  .kpi.gold{border-top-color:var(--gold);}
+  .kpi.green{border-top-color:var(--green);}
+
+  .formula{
+    background:#fff;border:2px dashed var(--blue);border-radius:14px;padding:18px;
+    text-align:center;font-size:22px;font-weight:700;color:var(--navy);letter-spacing:1px;
+  }
+  .formula .op{color:var(--accent);margin:0 10px;}
+
+  .steps{display:flex;flex-direction:column;gap:12px;}
+  .step{
+    display:flex;gap:16px;background:#fff;border:1px solid var(--line);
+    border-radius:12px;padding:16px 20px;align-items:flex-start;
+  }
+  .step .no{
+    width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;font-size:15px;
+  }
+  .step .body{flex:1;}
+  .step .body h4{font-size:16px;color:var(--navy);margin-bottom:5px;}
+  .step .body p{font-size:14px;line-height:1.75;color:#3c4658;}
+  .step .body p b{color:var(--accent);}
+
+  .note{
+    background:#fff8ec;border:1px solid #f0dfb8;border-radius:12px;padding:14px 20px;
+    font-size:14px;color:#8a6a1f;line-height:1.8;margin-top:16px;
+  }
+  .note b{color:#a97b1c;}
+
+  .table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 10px rgba(29,53,87,.06);}
+  .table th{background:var(--navy);color:#fff;padding:12px 16px;font-size:15px;text-align:left;letter-spacing:1px;}
+  .table td{padding:12px 16px;font-size:14px;border-bottom:1px solid var(--line);line-height:1.7;color:#3c4658;vertical-align:top;}
+  .table tr:last-child td{border-bottom:none;}
+  .table tr:nth-child(even) td{background:#f8fafd;}
+  .table td b{color:var(--navy);}
+  .table .up{color:var(--red);font-weight:700;}
+  .table .down{color:var(--green);font-weight:700;}
+
+  .big-quote{
+    text-align:center;font-size:26px;font-weight:700;color:var(--navy);
+    padding:20px;line-height:1.8;
+  }
+  .big-quote span{background:linear-gradient(transparent 65%,#ffe3a9 65%);}
+
+  /* TOC slide */
+  .toc{display:flex;flex-direction:column;gap:26px;max-width:960px;}
+  .toc-item{
+    display:flex;gap:22px;background:#fff;border:1px solid var(--line);border-radius:16px;
+    padding:24px 28px;align-items:center;box-shadow:0 2px 10px rgba(29,53,87,.05);
+  }
+  .toc-item .no{
+    font-size:42px;font-weight:800;color:#d7e3f2;line-height:1;flex-shrink:0;width:76px;
+  }
+  .toc-item h3{font-size:22px;color:var(--navy);margin-bottom:6px;}
+  .toc-item p{font-size:14px;color:var(--muted);line-height:1.7;}
+
+  /* Nav bar */
+  .navbar{
+    position:fixed;left:0;right:0;bottom:0;height:52px;background:#fff;
+    border-top:1px solid var(--line);display:flex;align-items:center;
+    padding:0 24px;gap:18px;z-index:99;box-shadow:0 -2px 10px rgba(29,53,87,.06);
+  }
+  .navbar .btn{
+    background:var(--navy);color:#fff;border:none;padding:8px 22px;border-radius:8px;
+    font-size:14px;cursor:pointer;font-family:inherit;transition:.2s;
+  }
+  .navbar .btn:hover{background:var(--blue);}
+  .navbar .btn:disabled{background:#c6cfd9;cursor:not-allowed;}
+  .navbar .pager{font-size:14px;color:var(--muted);min-width:90px;text-align:center;}
+  .navbar .progress{flex:1;height:6px;background:#e6ecf4;border-radius:3px;overflow:hidden;}
+  .navbar .progress .bar{height:100%;background:linear-gradient(90deg,var(--blue),var(--accent));width:0;transition:.3s;border-radius:3px;}
+  .navbar .hint{font-size:12px;color:#a5b0c2;white-space:nowrap;}
+
+  /* Print */
+  @media print{
+    body{overflow:visible;}
+    .slide{display:flex !important;position:relative;inset:auto;width:100%;height:auto;page-break-after:always;min-height:100vh;}
+    .navbar{display:none;}
+  }
+
+  @media (max-width:900px){
+    .slide{padding:28px 24px 76px;}
+    .g2,.g3,.g4{grid-template-columns:1fr;}
+    .cover h1{font-size:38px;}
+    .chapter h1{font-size:32px;}
+    .chapter .num{font-size:80px;}
+  }
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+<!-- ========== 1 封面 ========== -->
+<section class="slide cover">
+  <div class="deco"></div><div class="deco2"></div>
+  <div class="brand-tag">ONLY · 城市号主播培训</div>
+  <h1>第一阶段 · 基础认知</h1>
+  <h2>品牌认知 × 平台逻辑 × 直播基础</h2>
+  <div class="sub">
+    <span class="chip">01 品牌与账号认知</span>
+    <span class="chip">02 平台及直播基础</span>
+  </div>
+</section>
+
+<!-- ========== 2 目录 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx">目录</div>
+    <div><h2>本阶段课程结构</h2><div class="en">CONTENTS</div></div>
+  </div>
+  <div class="toc">
+    <div class="toc-item">
+      <div class="no">01</div>
+      <div>
+        <h3>品牌与账号认知</h3>
+        <p>品牌信息 / 城市号定位 / 发货 / 库存 / 售后 / 品牌背书及统一对外口径</p>
+      </div>
+    </div>
+    <div class="toc-item">
+      <div class="no">02</div>
+      <div>
+        <h3>平台及直播基础</h3>
+        <p>抖音直播基本逻辑 / 流量逻辑 / 人·货·场 / 核心指标 / 五维四率 / 直播间基本流程</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 3 章节页 01 ========== -->
+<section class="slide chapter">
+  <div class="num">01</div>
+  <h1>品牌与账号认知</h1>
+  <div class="desc">在开播之前，先认识我们所服务的品牌、我们的账号定位，以及必须牢记的基础业务信息。这是每一位主播建立专业感与信任感的第一步。</div>
+  <div class="items">
+    <span>1.1 品牌信息</span>
+    <span>1.2 城市号定位</span>
+    <span>1.3 发货 &nbsp;/&nbsp; 1.4 库存 &nbsp;/&nbsp; 1.5 售后</span>
+    <span>1.6 品牌背书及统一对外口径</span>
+  </div>
+</section>
+
+<!-- ========== 4 品牌信息 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx">1.1</div>
+    <div><h2>品牌信息</h2><div class="en">BRAND PROFILE</div></div>
+  </div>
+  <div class="grid g3" style="margin-bottom:18px;">
+    <div class="card">
+      <h3><span class="dot"></span>品牌背景</h3>
+      <ul>
+        <li>丹麦<b>绫致集团</b>旗下中端女装品牌</li>
+        <li>进入中国市场<b>三十多年</b></li>
+        <li>全国拥有 <b>1000+ 家</b>线下门店</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>品牌风格</h3>
+      <ul>
+        <li>品牌风格多元，持续探索不同女性风格的表达</li>
+        <li>核心视觉印象：<b>「女性化的酷」</b></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>品牌客群</h3>
+      <ul>
+        <li>目标客群：15–40 岁女性</li>
+        <li>直播间核心年龄段：<b>25–30 岁</b>及 <b>31–35 岁</b></li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout">
+    消费者在<b>全国大多数城市的商场</b>中都能看到 ONLY —— 线下门店覆盖广泛，这是我们区别于纯线上品牌的重要信任基础。
+  </div>
+</section>
+
+<!-- ========== 5 城市号定位 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx">1.2</div>
+    <div><h2>城市号定位</h2><div class="en">CITY ACCOUNT POSITIONING</div></div>
+  </div>
+  <div class="grid g3" style="margin-bottom:18px;">
+    <div class="card">
+      <h3><span class="dot"></span>商城</h3>
+      <p>负责品牌在抖音平台的<b>商城业务</b>。</p>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>中心直播间</h3>
+      <p>位于<b>杭州</b>，拥有专门的直播场地。</p>
+    </div>
+    <div class="card" style="border:2px solid var(--accent);">
+      <h3><span class="dot" style="background:var(--blue);"></span>城市号直播间 ★</h3>
+      <p>遍布全国各个城市，直播间均位于 <b>ONLY 真实线下门店</b>。</p>
+    </div>
+  </div>
+  <div class="callout" style="margin-bottom:18px;">
+    <b>核心定位：</b>货真价实 · 线上价格 · 门店品质 · 足不出户也能「云逛街」。消费者看到的不只是一个线上直播间，而是来自真实 ONLY 门店的<b>商品、主播和购物场景</b>。
+  </div>
+</section>
+
+<!-- ========== 6 发货/库存/售后 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx">1.3–1.5</div>
+    <div><h2>发货 · 库存 · 售后</h2><div class="en">LOGISTICS &amp; SERVICE</div></div>
+  </div>
+  <div class="grid g3" style="margin-bottom:18px;">
+    <div class="card">
+      <h3><span class="dot"></span>1.3 发货</h3>
+      <ul>
+        <li><b>就近门店发货：</b>优先由距离消费者较近且有库存的门店发货</li>
+        <li><b>门店无库存：</b>由天津总仓发货</li>
+        <li><b>全渠道共用库存：</b>线上线下同一盘货，<b>不存在 AB 货</b></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>1.4 库存</h3>
+      <p>直播间看到的库存，不是单一门店库存，而是该款商品的<b>全国可售库存</b>。</p>
+      <div class="note" style="margin-top:12px;">主播可以放心按后台显示的库存推荐，<b>不需要</b>把库存理解为“本门店还有多少件”。</div>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>1.5 售后</h3>
+      <ul>
+        <li>支持 <b>7 天无理由退货</b></li>
+        <li><b>不提供运费险</b>（ONLY 全渠道均不提供）</li>
+        <li>售后说明需<b>统一口径</b>，不要承诺运费险</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout warn">
+    ⚠️ <b>直播间红线提示：</b>ONLY 全渠道均不提供运费险，主播在对消费者做售后说明时，务必统一口径，<b>绝不承诺运费险</b>。
+  </div>
+</section>
+
+<!-- ========== 7 品牌背书口径 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx">1.6</div>
+    <div><h2>品牌背书及统一对外口径</h2><div class="en">BRAND ENDORSEMENT</div></div>
+  </div>
+  <p style="margin-bottom:16px;font-size:15px;color:var(--muted);">主播在直播过程中，需要始终强化消费者对 ONLY 品牌、线下门店及商品品质的信任。对外口径围绕以下六个核心信息展开：</p>
+  <div class="grid g3" style="margin-bottom:18px;">
+    <div class="card">
+      <h3><span class="tag">背书</span>品牌背书</h3>
+      <p>ONLY 是丹麦绫致集团旗下品牌，进入中国市场三十多年，拥有成熟的线下门店体系。</p>
+    </div>
+    <div class="card">
+      <h3><span class="tag pink">真实</span>真实门店</h3>
+      <p>城市号均来自 ONLY 真实线下门店，不是个人店铺或临时搭建的直播间。</p>
+    </div>
+    <div class="card">
+      <h3><span class="tag">一致</span>线上线下一致</h3>
+      <p>直播间销售的是 ONLY 正品，与线下门店同品牌、同体系，全渠道共用库存，不存在 AB 货。</p>
+    </div>
+    <div class="card">
+      <h3><span class="tag gold">价格</span>价格优势</h3>
+      <p>直播间结合抖音平台活动提供相应优惠，让消费者享受更具吸引力的线上价格。</p>
+    </div>
+    <div class="card">
+      <h3><span class="tag">品质</span>品质保障</h3>
+      <p>线上购买的商品来自 ONLY 正规渠道，消费者可以放心购买。</p>
+    </div>
+    <div class="card">
+      <h3><span class="tag pink">体验</span>门店体验线上化</h3>
+      <p>城市号的价值不只是“卖货”：了解商品、看搭配、问尺码，获得类似逛线下门店的购物体验。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 8 章节页 02 ========== -->
+<section class="slide chapter">
+  <div class="num">02</div>
+  <h1>平台及直播基础</h1>
+  <div class="desc">理解抖音的平台逻辑与直播间的运营框架，掌握核心指标体系与基本流程，从“会播”走向“懂播”。</div>
+  <div class="items">
+    <span>抖音直播基本逻辑 &nbsp;·&nbsp; 流量逻辑</span>
+    <span>人 · 货 · 场</span>
+    <span>核心指标（GMV / 净销 / 转化率 / UV价值 / 客单价）</span>
+    <span>五维四率 &nbsp;·&nbsp; 直播间基本流程</span>
+  </div>
+</section>
+
+<!-- ========== 9 直播基本逻辑 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx">02-1</div>
+    <div><h2>抖音直播基本逻辑</h2><div class="en">HOW LIVE COMMERCE WORKS</div></div>
+  </div>
+  <div class="card" style="margin-bottom:20px;">
+    <h3><span class="dot"></span>本质：一个持续转化的过程</h3>
+    <p>抖音直播本质上是「流量进入 — 用户停留 — 产生兴趣 — 点击商品 — 完成购买」的过程。平台不断将直播间推荐给不同用户；用户进入后，主播需要通过<b>话术、商品展示、互动和直播节奏</b>吸引用户停留、产生兴趣，最终完成下单。</p>
+  </div>
+  <p style="text-align:center;font-size:14px;color:var(--muted);margin-bottom:12px;">直播间基本链路</p>
+  <div class="flow">
+    <div class="node">曝光</div><div class="arrow">→</div>
+    <div class="node">进入直播间</div><div class="arrow">→</div>
+    <div class="node">停留</div><div class="arrow">→</div>
+    <div class="node">商品点击</div><div class="arrow">→</div>
+    <div class="node">加购 / 下单</div><div class="arrow">→</div>
+    <div class="node hot">成交</div>
+  </div>
+</section>
+
+<!-- ========== 10 流量逻辑 1 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx">02-2</div>
+    <div><h2>流量逻辑（上）</h2><div class="en">TRAFFIC LOGIC I</div></div>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="no">1</div>
+      <div class="body">
+        <h4>抖音流量不是“等来的”，而是“赛马”出来的</h4>
+        <p>平台先给一小波<b>测试流量</b>，观察用户行为：能留住人、有互动、带动点击和成交 → 说明承接能力强，平台继续加量；用户快速流失、点击成交弱 → 流量逐步减少。<b>每一波流量都是一次“考试”</b>，能不能接住这批人，决定了后面有没有更大的流量。</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="no">2</div>
+      <div class="body">
+        <h4>流量来源：自然流量 + 付费流量</h4>
+        <p><b>自然流量：</b>直播推荐、短视频引流、关注页、搜索等，其中直播推荐是最重要的来源。<b>付费流量：</b>千川、DOU+ 等，可以快速获客，并在一定程度上撬动放大自然流量。</p>
+        <p>注意：付费流量解决的是“让更多人进来”，<b>不能解决“进来之后怎么办”</b>。承接不住，花钱买来的流量同样会流失。城市号最终要追求的不是“买更多人进来”，而是通过稳定的直播内容、商品和主播表现，让平台持续识别并推荐<b>更精准的目标消费者</b>。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 11 流量逻辑 2 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx">02-2</div>
+    <div><h2>流量逻辑（中）</h2><div class="en">TRAFFIC LOGIC II</div></div>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="no">3</div>
+      <div class="body">
+        <h4>平台先看你能不能“留住人”，再看你能不能“卖货”</h4>
+        <p>用户进入后，平台最先关注<b>浅层反馈</b>：3 秒留存、平均停留、互动情况。尤其在开播和新一波流量进入时，主播要快速进入状态，及时展示商品、输出明确卖点，让消费者一进来就知道<b>“这里是谁、在卖什么、为什么值得继续看”</b>。</p>
+        <p>能稳定留住用户之后，平台进一步看<b>电商表现</b>：商品点击率、转化率、成交密度、UV 价值、GPM 等。</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="no">4</div>
+      <div class="body">
+        <h4>流量精准度取决于直播间的“标签”</h4>
+        <p>平台根据直播间长期输出的内容、商品和用户行为，为直播间形成标签，并连接匹配度高的用户。城市号是女装直播间，长期稳定输出 ONLY 女装、穿搭、试穿内容，平台就会识别核心人群并向相应消费者推荐。</p>
+        <p>如果今天卖女装、明天内容完全不同，平台就无法判断“这个直播间适合什么人”，形成<b>标签不精准 → 停留差 → 转化差 → 流量进一步减少</b>的恶性循环。日常稳定做好品牌、商品、内容和直播表达，本身就是在帮助平台认识我们的直播间。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 12 流量逻辑 3 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx">02-2</div>
+    <div><h2>流量逻辑（下）</h2><div class="en">TRAFFIC LOGIC III</div></div>
+  </div>
+  <div class="steps" style="margin-bottom:18px;">
+    <div class="step">
+      <div class="no">5</div>
+      <div class="body">
+        <h4>不要只看“流量有多少”，更要看“流量有没有被接住”</h4>
+        <p><b>三个常见误区：</b>①直播时间越长流量越多；②在线人数越高表现越好；③今天流量少只能等平台下一次给流量。实际上——直播时长只是基础条件，不等于流量；在线人数只是结果，不等于销售能力。</p>
+        <p>真正需要关注的是：用户进来之后，<b>有没有留下来、有没有产生兴趣、有没有点击和成交</b>。流量进来只是第一步，能不能留住、能不能转化，才决定这波流量有没有价值。</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="no">6</div>
+      <div class="body">
+        <h4>主播需要建立的核心流量思维</h4>
+        <p>平台给测试流量 → 直播间承接流量 → 用户停留互动 → 商品点击 → 成交转化 → 数据表现提升 → 平台继续放量。主播不是被动“等流量”，而是通过每一场直播不断提升自己的<b>流量承接能力</b>和<b>成交能力</b>。</p>
+      </div>
+    </div>
+  </div>
+  <div class="callout">
+    <b>一句话总结：</b>抖音流量不是等来的，而是<b>接住来的</b>。先留住人，再做好成交；直播间的数据表现越好，平台越愿意持续给你更多、更精准的流量。
+  </div>
+</section>
+
+<!-- ========== 13 人货场：人 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx">02-3</div>
+    <div><h2>人 · 货 · 场 —— 人</h2><div class="en">PEOPLE</div></div>
+  </div>
+  <div class="grid g2">
+    <div class="card">
+      <h3><span class="dot"></span>“人”指什么</h3>
+      <p>主要指<b>主播</b>以及<b>进入直播间的消费者</b>。主播需要具备基础的镜头表现力、表达能力和互动能力，同时要能清楚地介绍商品。</p>
+      <p style="margin-top:10px;">不同主播风格不必完全一样，但需要做到<b>表达清楚、有互动、有节奏</b>，并让消费者相信主播推荐的商品。</p>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>直播中要做到</h3>
+      <ul>
+        <li>主动欢迎进入直播间的用户</li>
+        <li>与评论区用户进行互动</li>
+        <li>根据用户问题及时回答尺码、版型、面料等问题</li>
+        <li>不只是机械念卖点，而是结合自己的<b>试穿效果</b>进行讲解</li>
+        <li>通过真实、自然的表达建立消费者信任</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 14 人货场：货 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx">02-3</div>
+    <div><h2>人 · 货 · 场 —— 货</h2><div class="en">PRODUCT</div></div>
+  </div>
+  <div class="grid g2" style="margin-bottom:18px;">
+    <div class="card">
+      <h3><span class="dot"></span>提前了解当天商品</h3>
+      <ul>
+        <li>商品名称和款号</li>
+        <li>商品价格及优惠</li>
+        <li>面料和版型</li>
+        <li>尺码及上身效果</li>
+        <li>核心卖点、适合人群、可搭配商品</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>商品的四种角色</h3>
+      <p>直播间的商品并不都承担同样的任务，主播需根据角色调整讲解方式和时间，而不是每件商品都用同样的方式介绍。</p>
+    </div>
+  </div>
+  <div class="grid g4">
+    <div class="kpi"><h4>引流款</h4><div class="en">TRAFFIC DRIVER</div><p>价格或产品本身有吸引力，主要作用是<b>吸引用户进入和停留</b>。</p></div>
+    <div class="kpi pink"><h4>主推款 / 爆款</h4><div class="en">HERO PRODUCT</div><p>当天重点销售的商品，需要<b>重点讲解和反复展示</b>。</p></div>
+    <div class="kpi gold"><h4>利润款</h4><div class="en">PROFIT DRIVER</div><p>承担<b>销售和利润</b>的商品。</p></div>
+    <div class="kpi green"><h4>搭配款</h4><div class="en">MATCHING</div><p>与主推商品搭配，提高消费者<b>购买多件商品</b>的可能性。</p></div>
+  </div>
+</section>
+
+<!-- ========== 15 人货场：场 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx">02-3</div>
+    <div><h2>人 · 货 · 场 —— 场</h2><div class="en">SCENE</div></div>
+  </div>
+  <div class="grid g2" style="margin-bottom:18px;">
+    <div class="card">
+      <h3><span class="dot"></span>“场”包括什么</h3>
+      <ul>
+        <li>直播间背景和灯光</li>
+        <li>商品陈列</li>
+        <li>主播形象和穿搭</li>
+        <li>镜头效果与直播间整体氛围</li>
+        <li>商品展示是否清晰</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>城市号的独特优势</h3>
+      <p>直播间位于<b>真实的 ONLY 线下门店</b>，要充分利用门店场景，让消费者感受到<b>真实门店、真实商品、真实试穿体验</b>。</p>
+      <div class="note" style="margin-top:14px;">直播过程中需保持直播间<b>整洁</b>，避免背景杂乱、样衣随意堆放等情况影响观看体验。</div>
+    </div>
+  </div>
+  <div class="callout good">
+    <b>人货场小结：</b>人——真实自然、有互动有节奏；货——角色分明、讲解有重点；场——依托真实门店，干净整洁、突出商品。
+  </div>
+</section>
+
+<!-- ========== 16 核心指标 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx">02-4</div>
+    <div><h2>核心指标</h2><div class="en">KEY METRICS</div></div>
+  </div>
+  <div class="grid g3" style="margin-bottom:18px;">
+    <div class="kpi">
+      <h4>GMV</h4><div class="en">成交金额</div>
+      <p>直播间产生的成交金额，衡量整体销售规模。成交订单越多或购买金额越高，GMV 越高。</p>
+    </div>
+    <div class="kpi pink">
+      <h4>净销</h4><div class="en">NET SALES</div>
+      <p>更接近实际销售结果的指标，需考虑退款等因素。主播要关注消费者是否真正需要商品，避免过度承诺或推荐错误尺码导致退款。</p>
+    </div>
+    <div class="kpi gold">
+      <h4>转化率</h4><div class="en">CONVERSION RATE</div>
+      <p>进入直播间的用户中，最终完成购买的比例。</p>
+      <div class="eg">例：100 人进入直播间，5 人购买 → 转化率 5%。受商品匹配度、介绍清晰度、答疑、价格吸引力、购买引导等影响。</div>
+    </div>
+    <div class="kpi">
+      <h4>UV 价值</h4><div class="en">VALUE PER VISITOR</div>
+      <p>平均每一个进入直播间的用户贡献了多少销售金额。提升路径：转化率 ↑、客单价 ↑、商品匹配度 ↑。</p>
+      <div class="eg">例：同样 1000 个用户，成交 10 万的直播间比成交 5 万的 UV 价值更高。</div>
+    </div>
+    <div class="kpi green">
+      <h4>客单价</h4><div class="en">AOV</div>
+      <p>消费者平均每一笔订单购买的金额。通过商品搭配、成套推荐、多件组合、关联推荐提升。</p>
+      <div class="eg">例：原本只买一件上衣 → 搭配推荐一条裤子 → 订单金额提高。</div>
+    </div>
+    <div class="kpi pink">
+      <h4>指标关联</h4><div class="en">FORMULA</div>
+      <div class="formula" style="font-size:16px;padding:12px;">GMV <span class="op">=</span> 流量 <span class="op">×</span> 转化率 <span class="op">×</span> 客单价</div>
+    </div>
+  </div>
+  <div class="callout">
+    销售不好时，先拆解问题到底出在哪：<b>① 进直播间的人太少</b> / <b>② 用户进来了但没购买</b> / <b>③ 购买金额太低</b>。只有找到具体问题，才能针对性调整。
+  </div>
+</section>
+
+<!-- ========== 17 五维 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx">02-5</div>
+    <div><h2>五维四率 —— 五维</h2><div class="en">FIVE DIMENSIONS</div></div>
+  </div>
+  <div class="grid g2" style="margin-bottom:16px;">
+    <div class="card">
+      <h3><span class="tag">1</span>流量维度 —— 有没有人进入直播间</h3>
+      <ul>
+        <li>关注：<b>曝光人数 / 进入人数 / 在线人数</b></li>
+        <li>流量不足 → 关注引流、直播时间、开播频次、短视频预热、内容吸引力</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="tag pink">2</span>留存维度 —— 用户有没有留下来</h3>
+      <ul>
+        <li>关注：<b>平均停留时长、3秒/5秒停留</b>等指标</li>
+        <li>进入即离开 → 开场、主播状态、商品展示或内容吸引力不足</li>
+        <li>对策：快速进入主题、第一时间展示商品、卖点利益点明确、避免冷场和无效聊天</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="tag gold">3</span>互动维度 —— 用户有没有产生兴趣</h3>
+      <ul>
+        <li>关注：<b>评论、点赞、关注、商品点击</b>等行为</li>
+        <li>提升方式：主动提问、引导评论、回答尺码版型问题、让消费者参与选款、试穿和搭配展示</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="tag">4</span>转化维度 —— 用户有没有购买</h3>
+      <ul>
+        <li>关注：<b>商品点击率、商品成交转化率、支付转化率</b></li>
+        <li>通过卖点、上身效果、价格优惠、尺码建议、使用场景和购买引导，不断<b>降低购买决策成本</b></li>
+      </ul>
+    </div>
+  </div>
+  <div class="card" style="border:2px solid var(--blue);">
+    <h3><span class="tag pink">5</span>产出维度 —— 每个用户最终贡献了多少销售</h3>
+    <p>关注：<b>GMV、净销、UV 价值、客单价</b>。主播需要时刻思考这条链路：<b>流量来了 → 有没有留下 → 有没有点击商品 → 有没有购买 → 每个消费者买了多少钱。</b></p>
+  </div>
+</section>
+
+<!-- ========== 18 四率 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx">02-5</div>
+    <div><h2>五维四率 —— 四率</h2><div class="en">FOUR RATES</div></div>
+  </div>
+  <div class="grid g2" style="margin-bottom:20px;">
+    <div class="card">
+      <h3><span class="tag">6</span>进入率</h3>
+      <div class="flow" style="justify-content:flex-start;margin:8px 0 12px;">
+        <div class="node" style="font-size:13px;padding:8px 14px;">曝光</div><div class="arrow" style="font-size:16px;">→</div><div class="node hot" style="font-size:13px;padding:8px 14px;">进入直播间</div>
+      </div>
+      <p>进入率低 → 关注<b>直播间封面、标题、短视频引流、第一视觉</b>。</p>
+    </div>
+    <div class="card">
+      <h3><span class="tag pink">7</span>停留率</h3>
+      <div class="flow" style="justify-content:flex-start;margin:8px 0 12px;">
+        <div class="node" style="font-size:13px;padding:8px 14px;">进入直播间</div><div class="arrow" style="font-size:16px;">→</div><div class="node hot" style="font-size:13px;padding:8px 14px;">留下来</div>
+      </div>
+      <p>停留率低 → 重点检查<b>主播开场、商品展示、直播节奏和内容吸引力</b>。</p>
+    </div>
+    <div class="card">
+      <h3><span class="tag gold">8</span>点击率</h3>
+      <div class="flow" style="justify-content:flex-start;margin:8px 0 12px;">
+        <div class="node" style="font-size:13px;padding:8px 14px;">看直播</div><div class="arrow" style="font-size:16px;">→</div><div class="node" style="font-size:13px;padding:8px 14px;">产生兴趣</div><div class="arrow" style="font-size:16px;">→</div><div class="node hot" style="font-size:13px;padding:8px 14px;">点击商品</div>
+      </div>
+      <p>点击率低 → 关注主播是否把商品的<b>款式、卖点、上身效果和购买理由</b>讲清楚。</p>
+    </div>
+    <div class="card">
+      <h3><span class="tag">9</span>转化率</h3>
+      <div class="flow" style="justify-content:flex-start;margin:8px 0 12px;">
+        <div class="node" style="font-size:13px;padding:8px 14px;">点击商品</div><div class="arrow" style="font-size:16px;">→</div><div class="node hot" style="font-size:13px;padding:8px 14px;">下单</div>
+      </div>
+      <p>转化率低 → 重点关注<b>商品本身、价格、优惠、尺码、主播讲解以及消费者购买顾虑</b>。</p>
+    </div>
+  </div>
+  <div class="callout">
+    <b>核心逻辑：</b>五维四率 = 一条完整的直播销售链路 —— <b>流量 → 留存 → 互动 → 点击 → 转化 → 销售产出</b>。销售不好时，不要只看“今天 GMV 多少”，要往前一步逐层拆解，找到具体是哪个环节出了问题。
+  </div>
+</section>
+
+<!-- ========== 19 链路拆解 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx">02-5</div>
+    <div><h2>销售链路拆解：从“卖得不好”到“问题在哪”</h2><div class="en">FUNNEL DIAGNOSIS</div></div>
+  </div>
+  <div class="card" style="margin-bottom:20px;">
+    <h3><span class="dot"></span>逐层追问法</h3>
+    <div class="flow" style="flex-direction:column;gap:4px;align-items:stretch;">
+      <div class="node" style="width:100%;text-align:left;">① 有没有流量？</div>
+      <div style="text-align:center;color:var(--blue);font-size:18px;">↓</div>
+      <div class="node" style="width:calc(100% - 40px);text-align:left;">② 用户进来有没有留下？</div>
+      <div style="text-align:center;color:var(--blue);font-size:18px;">↓</div>
+      <div class="node" style="width:calc(100% - 80px);text-align:left;">③ 有没有互动和商品点击？</div>
+      <div style="text-align:center;color:var(--blue);font-size:18px;">↓</div>
+      <div class="node" style="width:calc(100% - 120px);text-align:left;">④ 点击后为什么没有购买？</div>
+      <div style="text-align:center;color:var(--blue);font-size:18px;">↓</div>
+      <div class="node hot" style="width:calc(100% - 160px);text-align:left;">⑤ 购买后客单价高不高？</div>
+    </div>
+  </div>
+  <div class="big-quote">
+    这样主播才能从<span>“我今天卖得不好”</span>，进一步找到<span>“我具体哪一个环节出了问题”</span>。
+  </div>
+</section>
+
+<!-- ========== 20 直播流程 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx">02-6</div>
+    <div><h2>直播间基本流程</h2><div class="en">LIVE OPERATING PROCEDURE</div></div>
+  </div>
+  <div class="grid g4" style="margin-bottom:18px;">
+    <div class="card">
+      <h3><span class="tag">阶段一</span>开播前</h3>
+      <ul>
+        <li>确认当天直播商品，熟悉卖点、价格、尺码和搭配</li>
+        <li>提前完成试穿和搭配，检查商品是否齐全</li>
+        <li>整理直播区域和商品陈列</li>
+        <li>检查灯光、网络、设备和直播链接</li>
+        <li>准备重点商品和重点话术</li>
+        <li>提前拍摄并发布引流视频预热</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="tag pink">阶段二</span>开播初期</h3>
+      <ul>
+        <li>欢迎进入直播间的用户</li>
+        <li>简单介绍直播间和品牌</li>
+        <li>告知当天主要销售什么</li>
+        <li>及时进入商品讲解</li>
+        <li>保持互动，避免长时间冷场</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="tag gold">阶段三</span>直播过程中</h3>
+      <p style="margin-bottom:10px;">围绕商品讲解、互动和成交转化展开，每件商品按「八步讲解」：</p>
+      <ul>
+        <li>① 这是什么商品 ② 适合什么人</li>
+        <li>③ 版型和上身效果 ④ 面料和细节</li>
+        <li>⑤ 可以怎么搭配 ⑥ 价格和优惠</li>
+        <li>⑦ 尺码建议 ⑧ 引导点击商品链接</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="tag">阶段四</span>下播后</h3>
+      <ul>
+        <li>整理当天样衣，提前整理下一场商品</li>
+        <li>复盘当天重点商品</li>
+        <li>查看 GMV、净销、转化率、UV价值、客单价等数据</li>
+        <li>分析商品表现好坏，总结问题</li>
+        <li>记录下一场需要优化的内容</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout warn">
+    ⚠️ <b>开播前：</b>不能在开播后才临时找商品、了解商品或准备搭配。<b>开播初期：</b>不要长时间闲聊，不要“等 人多了再讲商品”，要保持持续输出，让任何时间进入的用户都能快速了解直播间内容。<b>直播中：</b>在讲商品、试穿展示、互动答疑、引导下单之间不断循环。
+  </div>
+</section>
+
+<!-- ========== 21 结尾 ========== -->
+<section class="slide cover">
+  <div class="deco"></div><div class="deco2"></div>
+  <div class="brand-tag">第一阶段 · 基础认知</div>
+  <h1 style="font-size:44px;">形成完整的直播闭环</h1>
+  <div class="flow" style="margin-top:40px;">
+    <div class="node" style="background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.6);color:#fff;">直播前准备</div><div class="arrow" style="color:#ffd98a;">→</div>
+    <div class="node" style="background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.6);color:#fff;">开播执行</div><div class="arrow" style="color:#ffd98a;">→</div>
+    <div class="node" style="background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.6);color:#fff;">直播中调整</div><div class="arrow" style="color:#ffd98a;">→</div>
+    <div class="node" style="background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.6);color:#fff;">下播复盘</div><div class="arrow" style="color:#ffd98a;">→</div>
+    <div class="node hot" style="background:var(--accent);border-color:var(--accent);color:#fff;">优化下一场直播</div>
+  </div>
+  <h2 style="margin-top:56px;letter-spacing:3px;">先接住流量，再做高成交。</h2>
+  <p style="margin-top:14px;color:rgba(255,255,255,.7);font-size:15px;">ONLY 城市号主播培训 · EC 团队（北方账号）</p>
+</section>
+
+</div>
+
+<!-- ===== 底部导航 ===== -->
+<div class="navbar">
+  <button class="btn" id="prevBtn">‹ 上一页</button>
+  <span class="pager" id="pager">1 / 20</span>
+  <button class="btn" id="nextBtn">下一页 ›</button>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <span class="hint">← → 方向键翻页 · 空格下一页</span>
+</div>
+
+<script>
+  const slides=[...document.querySelectorAll('.slide')];
+  let cur=0;
+  const pager=document.getElementById('pager');
+  const bar=document.getElementById('bar');
+  const prevBtn=document.getElementById('prevBtn');
+  const nextBtn=document.getElementById('nextBtn');
+  function show(i){
+    if(i<0||i>=slides.length)return;
+    slides[cur].classList.remove('active');
+    cur=i;
+    slides[cur].classList.add('active');
+    slides[cur].scrollTop=0;
+    pager.textContent=(cur+1)+' / '+slides.length;
+    bar.style.width=((cur+1)/slides.length*100)+'%';
+    prevBtn.disabled=cur===0;
+    nextBtn.disabled=cur===slides.length-1;
+  }
+  prevBtn.onclick=()=>show(cur-1);
+  nextBtn.onclick=()=>show(cur+1);
+  document.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(cur+1);}
+    if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(cur-1);}
+    if(e.key==='Home')show(0);
+    if(e.key==='End')show(slides.length-1);
+  });
+  // 触摸滑动
+  let sx=0;
+  document.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+  document.addEventListener('touchend',e=>{
+    const dx=e.changedTouches[0].clientX-sx;
+    if(dx<-50)show(cur+1);
+    if(dx>50)show(cur-1);
+  },{passive:true});
+  show(0);
+</script>
+<a href="./index.html" class="wb-back">&#9776; 课程目录</a>
+<style>
+  .wb-back{position:fixed;left:16px;bottom:64px;z-index:120;background:rgba(29,53,87,.9);color:#fff;font-size:12.5px;padding:6px 14px;border-radius:999px;text-decoration:none;font-family:"PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:1px;opacity:.7;transition:.2s;box-shadow:0 2px 8px rgba(29,53,87,.25);}
+  .wb-back:hover{opacity:1;background:#2a6db5;}
+  @media print{.wb-back{display:none;}}
+</style>
+</body>
+</html>

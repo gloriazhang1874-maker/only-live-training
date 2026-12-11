@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ONLY 城市号主播培训 · 第二阶段｜商品基础</title>
+<style>
+  :root{
+    --navy:#1d3557;
+    --blue:#2a6db5;
+    --blue-light:#e8f1fa;
+    --accent:#e0547a;
+    --gold:#d9a441;
+    --red:#d95050;
+    --orange:#e08344;
+    --green:#2e9e6b;
+    --text:#2b3442;
+    --muted:#6b7688;
+    --bg:#f7f9fc;
+    --card:#ffffff;
+    --line:#e3e9f2;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+    background:var(--bg);color:var(--text);overflow:hidden;
+  }
+  .deck{position:relative;width:100vw;height:100vh;}
+  .slide{
+    position:absolute;inset:0;display:none;
+    flex-direction:column;padding:44px 64px 76px;
+    overflow-y:auto;background:var(--bg);
+  }
+  .slide.active{display:flex;animation:fadeIn .45s ease both;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+  .slide::-webkit-scrollbar{width:8px;}
+  .slide::-webkit-scrollbar-thumb{background:#c9d4e3;border-radius:4px;}
+
+  /* ===== Cover ===== */
+  .cover{
+    background:linear-gradient(135deg,#16294a 0%,#1d3f6e 55%,#c34a72 100%);
+    color:#fff;justify-content:center;align-items:flex-start;
+  }
+  .cover .brand-tag{
+    display:inline-block;border:1px solid rgba(255,255,255,.5);
+    padding:6px 18px;border-radius:999px;font-size:15px;letter-spacing:4px;margin-bottom:34px;
+  }
+  .cover h1{font-size:54px;font-weight:700;letter-spacing:2px;line-height:1.25;}
+  .cover h2{font-size:24px;font-weight:400;margin-top:18px;color:rgba(255,255,255,.85);letter-spacing:5px;}
+  .cover .sub{margin-top:46px;display:flex;gap:14px;flex-wrap:wrap;}
+  .cover .chip{
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+    padding:8px 20px;border-radius:8px;font-size:15px;
+  }
+  .cover .deco{
+    position:absolute;right:-120px;bottom:-120px;width:460px;height:460px;border-radius:50%;
+    background:radial-gradient(circle,rgba(224,84,122,.4),transparent 70%);
+  }
+  .cover .deco2{
+    position:absolute;right:140px;top:-100px;width:300px;height:300px;border-radius:50%;
+    background:radial-gradient(circle,rgba(217,164,65,.3),transparent 70%);
+  }
+  .cover .warn-icon{
+    position:absolute;right:60px;bottom:60px;font-size:130px;color:rgba(255,255,255,.14);
+    font-weight:900;letter-spacing:-4px;
+  }
+
+  /* ===== Chapter cover ===== */
+  .chapter{
+    background:linear-gradient(120deg,#1d3557 0%,#c34a72 100%);
+    color:#fff;justify-content:center;
+  }
+  .chapter .num{font-size:120px;font-weight:800;color:rgba(255,255,255,.2);line-height:1;}
+  .chapter h1{font-size:44px;margin-top:-26px;font-weight:700;letter-spacing:2px;}
+  .chapter .desc{margin-top:26px;font-size:18px;color:rgba(255,255,255,.85);max-width:760px;line-height:1.9;}
+  .chapter .items{margin-top:30px;display:flex;flex-direction:column;gap:10px;}
+  .chapter .items span{
+    background:rgba(255,255,255,.12);border-left:4px solid var(--gold);
+    padding:10px 20px;border-radius:0 8px 8px 0;font-size:16px;width:fit-content;
+  }
+
+  /* ===== Common ===== */
+  .slide-head{display:flex;align-items:center;gap:16px;margin-bottom:22px;flex-shrink:0;}
+  .slide-head .idx{
+    background:var(--navy);color:#fff;font-weight:700;font-size:15px;
+    padding:7px 14px;border-radius:8px;letter-spacing:1px;white-space:nowrap;
+  }
+  .slide-head .idx.pink{background:var(--accent);}
+  .slide-head h2{font-size:27px;color:var(--navy);font-weight:700;}
+  .slide-head .en{font-size:13px;color:var(--muted);letter-spacing:2px;margin-top:4px;}
+
+  .grid{display:grid;gap:18px;}
+  .g2{grid-template-columns:1fr 1fr;}
+  .g3{grid-template-columns:repeat(3,1fr);}
+  .g4{grid-template-columns:repeat(4,1fr);}
+  .g5{grid-template-columns:repeat(5,1fr);}
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:20px 22px;box-shadow:0 2px 10px rgba(29,53,87,.05);
+  }
+  .card h3{font-size:17.5px;color:var(--navy);margin-bottom:11px;display:flex;align-items:center;gap:10px;}
+  .card h3 .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);flex-shrink:0;}
+  .card ul{list-style:none;display:flex;flex-direction:column;gap:8px;}
+  .card ul li{
+    position:relative;padding-left:18px;font-size:14px;line-height:1.7;color:#3c4658;
+  }
+  .card ul li::before{
+    content:"";position:absolute;left:0;top:9px;width:7px;height:7px;
+    border-radius:2px;background:var(--blue);transform:rotate(45deg);
+  }
+  .card p{font-size:14px;line-height:1.8;color:#3c4658;}
+
+  .callout{
+    background:linear-gradient(120deg,#1d3557,#2a6db5);color:#fff;border-radius:14px;
+    padding:18px 24px;font-size:15px;line-height:1.9;box-shadow:0 6px 18px rgba(29,53,87,.22);
+  }
+  .callout b{color:#ffd98a;}
+  .callout.warn{background:linear-gradient(120deg,#8a3a52,#c04a72);}
+  .callout.good{background:linear-gradient(120deg,#1f6b4d,#2e9e6b);}
+
+  /* pill tags */
+  .pill{
+    display:inline-block;background:var(--card);border:1.5px solid var(--line);
+    padding:4px 13px;border-radius:999px;margin:3px 4px;font-size:14px;color:#3c4658;
+  }
+  .pill.blue{border-color:var(--blue);background:var(--blue-light);color:var(--blue);}
+  .pill.pink{border-color:var(--accent);background:#fdeef3;color:#c04a72;}
+  .pill.gold{border-color:var(--gold);background:#fdf6e7;color:#a87b23;}
+  .pill.gray{color:var(--muted);}
+
+  /* chain: step arrows */
+  .chain{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;justify-content:center;}
+  .chain .node{
+    background:#fff;border:1.5px solid var(--line);border-radius:10px;
+    padding:10px 16px;font-size:14px;color:var(--navy);font-weight:600;
+    display:flex;align-items:center;text-align:center;box-shadow:0 2px 8px rgba(29,53,87,.05);
+    line-height:1.5;
+  }
+  .chain .node.hl{border-color:var(--accent);background:#fdeef3;color:#c04a72;}
+  .chain .node.start{border-color:var(--navy);background:var(--navy);color:#fff;}
+  .chain .arr{
+    display:flex;align-items:center;padding:0 8px;color:var(--blue);
+    font-weight:800;font-size:17px;
+  }
+  .chain.vert{flex-direction:column;align-items:flex-start;}
+  .chain.vert .arr{padding:2px 0 2px 24px;}
+
+  /* bad / good quote */
+  .vs-row{display:flex;gap:14px;align-items:stretch;}
+  .vs-row .bad,.vs-row .good{
+    flex:1;border-radius:12px;padding:14px 18px;font-size:14px;line-height:1.8;
+  }
+  .vs-row .bad{background:#fdebeb;border:1px solid #f3c1c1;color:#a33a3a;}
+  .vs-row .good{background:#e9f7f1;border:1px solid #bfe5d4;color:#1f6b4d;}
+  .vs-row .tagline{font-weight:700;margin-bottom:6px;font-size:13px;letter-spacing:2px;}
+  .vs-row .bad .tagline{color:var(--red);}
+  .vs-row .good .tagline{color:var(--green);}
+
+  /* steps */
+  .steps{display:flex;flex-direction:column;gap:11px;}
+  .step{
+    display:flex;gap:16px;background:#fff;border:1px solid var(--line);
+    border-radius:12px;padding:14px 18px;align-items:flex-start;
+  }
+  .step .no{
+    width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;font-size:16px;
+  }
+  .step .no.pink{background:var(--accent);}
+  .step .body{flex:1;}
+  .step .body h4{font-size:16px;color:var(--navy);margin-bottom:4px;}
+  .step .body p{font-size:13.5px;line-height:1.7;color:#3c4658;}
+  .step .body .ex{
+    margin-top:7px;background:var(--blue-light);border-left:3px solid var(--blue);
+    padding:8px 12px;border-radius:0 8px 8px 0;font-size:13px;color:#2b4a75;line-height:1.7;
+  }
+  .step .body .ex b{color:var(--navy);}
+
+  /* table */
+  .table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 10px rgba(29,53,87,.06);font-size:13.5px;}
+  .table th{background:var(--navy);color:#fff;padding:11px 14px;text-align:left;letter-spacing:1px;font-size:14px;}
+  .table td{padding:10px 14px;border-bottom:1px solid var(--line);line-height:1.65;color:#3c4658;vertical-align:top;}
+  .table tr:last-child td{border-bottom:none;}
+  .table tr:nth-child(even) td{background:#f8fafd;}
+  .table td b{color:var(--navy);}
+  .table td.cat{font-weight:700;color:var(--accent);white-space:nowrap;}
+
+  /* big quote */
+  .big-quote{
+    text-align:center;font-size:26px;font-weight:700;color:var(--navy);
+    padding:26px 18px;line-height:1.75;
+  }
+  .big-quote span{background:linear-gradient(transparent 65%,#ffe3a9 65%);}
+  .quote-box{
+    background:#fff;border:1px solid var(--line);border-left:5px solid var(--gold);
+    border-radius:0 14px 14px 0;padding:18px 24px;font-size:14.5px;line-height:2;color:#3c4658;
+    box-shadow:0 2px 10px rgba(29,53,87,.05);
+  }
+  .quote-box .src{font-size:12.5px;color:var(--muted);letter-spacing:2px;margin-bottom:8px;font-weight:700;}
+
+  /* toc */
+  .toc{display:flex;flex-direction:column;gap:14px;max-width:1040px;}
+  .toc-item{
+    display:flex;gap:22px;background:#fff;border:1px solid var(--line);border-radius:14px;
+    padding:15px 26px;align-items:center;box-shadow:0 2px 10px rgba(29,53,87,.05);
+  }
+  .toc-item .no{
+    font-size:32px;font-weight:800;color:#d7e3f2;line-height:1;flex-shrink:0;width:58px;
+  }
+  .toc-item h3{font-size:17px;color:var(--navy);margin-bottom:3px;}
+  .toc-item p{font-size:13px;color:var(--muted);line-height:1.6;}
+
+  /* nav */
+  .navbar{
+    position:fixed;left:0;right:0;bottom:0;height:52px;background:#fff;
+    border-top:1px solid var(--line);display:flex;align-items:center;
+    padding:0 24px;gap:18px;z-index:99;box-shadow:0 -2px 10px rgba(29,53,87,.06);
+  }
+  .navbar .btn{
+    background:var(--navy);color:#fff;border:none;padding:8px 22px;border-radius:8px;
+    font-size:14px;cursor:pointer;font-family:inherit;transition:.2s;
+  }
+  .navbar .btn:hover{background:var(--blue);}
+  .navbar .btn:disabled{background:#c6cfd9;cursor:not-allowed;}
+  .navbar .pager{font-size:14px;color:var(--muted);min-width:90px;text-align:center;}
+  .navbar .progress{flex:1;height:6px;background:#e6ecf4;border-radius:3px;overflow:hidden;}
+  .navbar .progress .bar{height:100%;background:linear-gradient(90deg,var(--blue),var(--accent));width:0;transition:.3s;border-radius:3px;}
+  .navbar .hint{font-size:12px;color:#a5b0c2;white-space:nowrap;}
+
+  @media print{
+    body{overflow:visible;}
+    .slide{display:flex !important;position:relative;inset:auto;width:100%;height:auto;page-break-after:always;min-height:100vh;}
+    .navbar{display:none;}
+  }
+  @media (max-width:900px){
+    .slide{padding:28px 22px 76px;}
+    .g2,.g3,.g4,.g5{grid-template-columns:1fr;}
+    .cover h1{font-size:36px;}
+    .chapter h1{font-size:30px;}
+    .chapter .num{font-size:80px;}
+    .table{font-size:12px;}
+    .table th,.table td{padding:8px;}
+    .vs-row{flex-direction:column;}
+  }
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+<!-- ========== 1 封面 ========== -->
+<section class="slide cover">
+  <div class="deco"></div><div class="deco2"></div>
+  <div class="warn-icon">衣</div>
+  <div class="brand-tag">ONLY · 城市号主播培训</div>
+  <h1>第二阶段 · 商品基础<br><span style="color:#ffd98a;">先学会「看懂衣服」</span></h1>
+  <h2>从商品信息 · 到购买理由</h2>
+  <div class="sub">
+    <span class="chip">服装基础知识</span>
+    <span class="chip">卖点提炼</span>
+    <span class="chip">穿搭与连带</span>
+    <span class="chip">实操七步法</span>
+  </div>
+</section>
+
+<!-- ========== 2 阶段目标 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx pink">阶段目标</div>
+    <div><h2>这一阶段，你要学会什么</h2><div class="en">STAGE GOALS</div></div>
+  </div>
+  <div class="grid g2" style="margin-bottom:18px;">
+    <div class="card">
+      <h3><span class="dot"></span>主播能力链</h3>
+      <div class="chain" style="font-size:13px;">
+        <span class="node">看得懂</span><span class="arr">→</span>
+        <span class="node">摸得出</span><span class="arr">→</span>
+        <span class="node">说得清</span><span class="arr">→</span>
+        <span class="node">找到卖点</span>
+      </div>
+      <div class="chain" style="font-size:13px;margin-top:8px;">
+        <span class="node">判断适合谁</span><span class="arr">→</span>
+        <span class="node">会搭配</span><span class="arr">→</span>
+        <span class="node hl">解决消费者问题</span>
+      </div>
+      <p style="margin-top:14px;">不是要你成为服装设计师，也不是背专业术语——最终做到：<b>拿到一件陌生商品，即使没背过完整话术，也能通过观察、试穿和分析，把这件衣服讲清楚。</b></p>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>消费者真正关心的 9 个问题</h3>
+      <div>
+        <span class="pill blue">这是什么？</span>
+        <span class="pill blue">穿起来舒服吗？</span>
+        <span class="pill blue">适合我吗？</span>
+        <span class="pill blue">显瘦 / 显高 / 修饰身材吗？</span>
+        <span class="pill blue">好不好搭？</span>
+        <span class="pill blue">什么场景可以穿？</span>
+        <span class="pill blue">好不好打理？</span>
+        <span class="pill blue">为什么值得买？</span>
+        <span class="pill blue">这个价格值不值？</span>
+      </div>
+      <p style="margin-top:12px;">消费者不是来听专业名词的——商品基础学习，最终要完成从「商品信息」到「购买理由」的转换。</p>
+    </div>
+  </div>
+  <div class="callout">
+    <b>核心转换公式：</b>商品信息 → 商品卖点 → 消费者利益 → 购买理由<br>
+    <b>以面料为例的思考链：</b>这个面料是什么 → 有什么特点 → 穿起来什么感觉 → 适合什么季节 / 场景 → 怎么护理
+  </div>
+</section>
+
+<!-- ========== 3 目录 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx">目录</div>
+    <div><h2>本阶段课程结构</h2><div class="en">CONTENTS</div></div>
+  </div>
+  <div class="toc">
+    <div class="toc-item"><div class="no">03</div><div><h3>服装基础知识</h3><p>面料 / 护理 / 版型 / 廓形 / 结构 / 工艺 / 颜色 / 品类 / 身材 —— 先学会看懂一件衣服</p></div></div>
+    <div class="toc-item"><div class="no">04</div><div><h3>商品认知</h3><p>真正认识你正在卖的东西：基础信息、卖点公式、卖点五个来源</p></div></div>
+    <div class="toc-item"><div class="no">05</div><div><h3>商品卖点提炼</h3><p>从「会介绍」到「会销售」：卖点链条、证据思维、语言转换、分人话术</p></div></div>
+    <div class="toc-item"><div class="no">06</div><div><h3>穿搭基础</h3><p>从卖单品到卖整套：搭配逻辑、比例、一衣多搭、身材与场景搭配</p></div></div>
+    <div class="toc-item"><div class="no">07</div><div><h3>商品组合与连带</h3><p>直播间五种商品角色、消费者为什么买第二件、价格带衔接</p></div></div>
+    <div class="toc-item"><div class="no">08</div><div><h3>商品问题处理</h3><p>基础信息 / 穿着体验 / 身材 / 尺码 / 搭配 / 价格 —— 消费者问什么都能答</p></div></div>
+    <div class="toc-item"><div class="no">09</div><div><h3>商品实操：从看商品到讲商品</h3><p>看 → 摸 → 穿 → 找 → 想 → 搭 → 讲 七步法 + 完整示范</p></div></div>
+    <div class="toc-item"><div class="no">10</div><div><h3>商品表达核心方法</h3><p>四大公式：特点→利益 / 卖点→原因→证据 / 问题→方案 / 商品→搭配→场景</p></div></div>
+    <div class="toc-item"><div class="no">11</div><div><h3>主播商品思维</h3><p>拿到任何商品的 9 个自问 + 认知闭环</p></div></div>
+  </div>
+</section>
+
+<!-- ========== 4 03-1 天然纤维 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx">03 · 面料一</div>
+    <div><h2>天然纤维：先认识它们</h2><div class="en">NATURAL FIBERS</div></div>
+  </div>
+  <div class="grid g2" style="margin-bottom:18px;">
+    <div class="card">
+      <h3><span class="dot"></span>直播间最常见的天然纤维</h3>
+      <div>
+        <span class="pill blue">棉</span>
+        <span class="pill blue">麻</span>
+        <span class="pill blue">羊毛</span>
+        <span class="pill blue">羊绒</span>
+        <span class="pill blue">真丝（桑蚕丝等）</span>
+      </div>
+      <p style="margin-top:14px;"><b>基础理解：</b>消费者对天然纤维，通常更关注<b>舒适度、透气性、质感、保暖性</b>。但不同面料特点不同，最终还是要结合具体商品来讲。</p>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>⚠ 最常见的认知误区</h3>
+      <div class="vs-row">
+        <div class="bad"><div class="tagline">✗ 不要简单说</div>「天然纤维 = 一定比化纤好」「纯天然一定比化纤好」</div>
+        <div class="good"><div class="tagline">✓ 要理解</div>天然与化纤各有特点，没有绝对好坏，关键看这件商品要实现什么穿着效果。</div>
+      </div>
+    </div>
+  </div>
+  <div class="callout">
+    <b>主播认知起点：</b>不要用「天然 = 高级、化纤 = 廉价」的简单标签给商品下定论——消费者买的不是成分表，而是穿着体验。
+  </div>
+</section>
+
+<!-- ========== 5 03-2 化学纤维 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx">03 · 面料二</div>
+    <div><h2>化学纤维：化纤 ≠ 不好</h2><div class="en">SYNTHETIC FIBERS</div></div>
+  </div>
+  <div class="grid g2" style="margin-bottom:18px;">
+    <div class="card">
+      <h3><span class="dot"></span>常见化学纤维</h3>
+      <div>
+        <span class="pill blue">聚酯纤维</span>
+        <span class="pill blue">锦纶</span>
+        <span class="pill blue">腈纶</span>
+        <span class="pill blue">氨纶</span>
+        <span class="pill blue">粘胶</span>
+      </div>
+      <p style="margin-top:14px;">直播间不能简单说「这是化纤的不太好」——<b>化纤并不等于不好</b>。</p>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>不同纤维承担不同功能</h3>
+      <ul>
+        <li><b>增加弹性</b> —— 活动更自如，久坐不勒</li>
+        <li><b>提高耐磨性</b> —— 更耐穿、更耐洗</li>
+        <li><b>增加挺括度</b> —— 有型不软塌</li>
+        <li><b>改善垂坠感</b> —— 线条更顺</li>
+        <li><b>提高稳定性</b> —— 不易变形</li>
+        <li><b>更容易打理</b> —— 省心省力</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout good">
+    <b>正确理解：</b>不同成分组合，是为了实现不同的穿着效果。讲面料时，讲的是「它给你带来什么」，而不是成分本身的高低贵贱。
+  </div>
+</section>
+
+<!-- ========== 6 03-3 面料观察 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx">03 · 面料三</div>
+    <div><h2>拿到商品：看 + 摸 + 拉 + 穿</h2><div class="en">FABRIC OBSERVATION</div></div>
+  </div>
+  <div class="grid g2" style="margin-bottom:16px;">
+    <div class="card">
+      <h3><span class="dot"></span>重点观察 10 项（不只看吊牌）</h3>
+      <div>
+        <span class="pill">柔软度</span><span class="pill">厚薄</span><span class="pill">弹性</span>
+        <span class="pill">挺括度</span><span class="pill">垂坠感</span><span class="pill">透气性</span>
+        <span class="pill">保暖性</span><span class="pill">亲肤感</span><span class="pill">表面肌理</span><span class="pill">光泽感</span>
+      </div>
+      <p style="margin-top:14px;">通过 <b>看 + 摸 + 拉 + 穿</b> 来真实感受面料，吊牌只是起点，不是全部。</p>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>专业描述 → 消费者语言</h3>
+      <div class="quote-box" style="margin-bottom:10px;"><div class="src">挺括的面料</div>「穿起来比较有型，不容易软塌塌地贴在身上。」</div>
+      <div class="quote-box" style="margin-bottom:10px;"><div class="src">垂坠感好的面料</div>「衣服自然往下垂，不会在身上堆成一团，整体线条会更顺。」</div>
+      <div class="quote-box"><div class="src">有弹性的面料</div>「动起来不会觉得卡，尤其是裤子，坐下、走路的时候都会更舒服。」</div>
+    </div>
+  </div>
+  <div class="callout">
+    <b>关键动作：</b>每一件商品开播前，亲手完成「看摸拉穿」——你对面料的手感，就是你直播间里最真实、最有说服力的素材。
+  </div>
+</section>
+
+<!-- ========== 7 03-4 成分≠卖点 + 护理 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx">03 · 面料四 / 五</div>
+    <div><h2>面料成分 ≠ 卖点 &nbsp;·&nbsp; 护理方式</h2><div class="en">COMPOSITION & CARE</div></div>
+  </div>
+  <div class="grid g2" style="margin-bottom:16px;">
+    <div class="card">
+      <h3><span class="dot"></span>看到吊牌「100% Wool」，不能只说……</h3>
+      <div class="vs-row" style="margin-bottom:12px;">
+        <div class="bad"><div class="tagline">✗ 停留在成分</div>「100% 羊毛，所以非常高级。」</div>
+        <div class="good"><div class="tagline">✓ 讲成购买理由</div>100% 纯羊毛 → 保暖、柔软、质感 → 秋冬穿着体验 → 可以作为消费者购买理由</div>
+      </div>
+      <ul>
+        <li>继续追问三层：<b>① 这个成分带来什么穿着体验？② 消费者为什么要为它买单？③ 买回去好不好打理？</b></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>护理方式：把痛点讲成优势</h3>
+      <ul>
+        <li>了解：可机洗 / 手洗 / 干洗；是否易缩水、变形、起球、皱；是否需特殊护理</li>
+        <li>尤其关注：羊毛、针织、衬衫、外套等品类</li>
+      </ul>
+      <div class="quote-box" style="margin-top:10px;">
+        <div class="src">示例 · 可机洗羊毛</div>
+        传统羊毛消费者担心「是不是很难打理？」——如果商品本身可机洗，就把：<b>护理方式 → 消费者痛点 → 商品优势</b> 串起来讲。
+      </div>
+    </div>
+  </div>
+  <div class="callout warn">
+    <b>一句话记住：</b>成分只是入口，穿着体验才是内容，好不好打理是临门一脚。
+  </div>
+</section>
+
+<!-- ========== 8 03-6 版型上装 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx">03 · 版型一</div>
+    <div><h2>版型（上装）：决定「穿上是什么样」</h2><div class="en">SILHOUETTE · TOPS</div></div>
+  </div>
+  <div class="grid g2" style="margin-bottom:16px;">
+    <div class="card">
+      <h3><span class="dot"></span>上装常见版型</h3>
+      <div>
+        <span class="pill blue">修身</span><span class="pill blue">合身</span><span class="pill blue">直身</span>
+        <span class="pill blue">宽松</span><span class="pill blue">Oversize</span>
+      </div>
+      <p style="margin-top:14px;">消费者买衣服最常问：<b>「我这个身材能不能穿？」</b>——所以版型是主播必须掌握的重点。</p>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>版型不是简单的「大」和「小」</h3>
+      <p>一件衣服宽松，<b>不代表一定显胖</b>。关键还要综合看：</p>
+      <div style="margin-top:10px;">
+        <span class="pill pink">肩线</span><span class="pill pink">衣长</span><span class="pill pink">面料</span>
+        <span class="pill pink">廓形</span><span class="pill pink">腰线</span><span class="pill pink">下摆</span>
+      </div>
+      <p style="margin-top:12px;">同样的「宽松」，肩线下移是松弛感，衣长过腰可能压比例——<b>先看结构，再下结论</b>。</p>
+    </div>
+  </div>
+  <div class="callout">
+    <b>表达升级：</b>不要只说「这件是宽松版型」，要说「这件是宽松版型，但肩线落在正肩位置、衣长到胯上，所以小个子穿不会压身高」。
+  </div>
+</section>
+
+<!-- ========== 9 03-7 版型裤装 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx">03 · 版型二</div>
+    <div><h2>版型（裤装）：裤型改变腿部线条</h2><div class="en">SILHOUETTE · PANTS</div></div>
+  </div>
+  <div class="card" style="margin-bottom:16px;">
+    <h3><span class="dot"></span>常见裤型</h3>
+    <div>
+      <span class="pill blue">直筒</span><span class="pill blue">窄直筒</span><span class="pill blue">微喇</span>
+      <span class="pill blue">阔腿</span><span class="pill blue">锥形</span><span class="pill blue">紧身</span><span class="pill blue">休闲裤型</span>
+    </div>
+    <p style="margin-top:12px;"><b>核心认知：</b>裤型不同，视觉上改变的是<b>腿部线条</b>。</p>
+  </div>
+  <div class="grid g3">
+    <div class="card">
+      <h3><span class="dot"></span>直筒裤</h3>
+      <p>从大腿到裤脚整体线条比较直，可以<b>弱化腿部本身的曲线</b>。腿型不直、腿粗的消费者友好。</p>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>微喇裤</h3>
+      <p>裤脚向外延伸，可以<b>形成纵向线条</b>，对腿型和整体比例都有修饰作用。</p>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>阔腿裤</h3>
+      <p>腿部空间更大，整体更松弛；但<b>小个子</b>需要结合<b>裤长和腰线</b>判断是否压身高。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 10 03-8 廓形 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx">03 · 廓形</div>
+    <div><h2>廓形：衣服「整体长什么样」</h2><div class="en">GARMENT SHAPE</div></div>
+  </div>
+  <div class="callout" style="margin-bottom:16px;">
+    <b>版型 vs 廓形：</b>版型更关注衣服<b>怎么贴合身体</b>；廓形更关注整件衣服形成的<b>整体轮廓</b>。
+  </div>
+  <div class="grid g3">
+    <div class="card">
+      <h3><span class="dot"></span>A 型 · 上窄下宽</h3>
+      <p><b>常见于：</b>A 字裙、A 字大衣、部分连衣裙</p>
+      <div class="quote-box" style="margin-top:10px;"><div class="src">优势</div>可以把视觉重点<b>从腰胯向下延伸</b>，对胯部友好的同时保留上半身利落感。</div>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>H 型 · 整体较直</h3>
+      <p><b>常见于：</b>通勤、简约风、大衣、西装、衬衫</p>
+      <div class="quote-box" style="margin-top:10px;"><div class="src">特点</div>线条<b>利落、简洁</b>，不刻意强调腰部曲线，气质干练。</div>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>X 型 · 强调曲线</h3>
+      <p><b>强调：</b>肩部 + 腰部 + 臀部，整体形成比较明显的曲线。</p>
+      <div class="quote-box" style="margin-top:10px;"><div class="src">重点</div><b>强调腰线和女性化比例</b>，适合想要突出身材曲线的消费者。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 11 03-9 结构1 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx">03 · 结构一</div>
+    <div><h2>服装结构：每个设计都有它的作用（上）</h2><div class="en">STRUCTURE · SHOULDER / COLLAR / SLEEVE</div></div>
+  </div>
+  <div class="callout warn" style="margin-bottom:16px;">
+    <b>不要只说：</b>「这件衣服设计很好看。」——要学会拆解：到底哪里好看？为什么这样设计？这个设计对消费者有什么意义？
+  </div>
+  <div class="grid g3">
+    <div class="card">
+      <h3><span class="dot"></span>肩线</h3>
+      <ul>
+        <li>类型：正肩 / 落肩 / 插肩</li>
+        <li>影响：肩宽视觉、精神程度、松弛感、整体廓形</li>
+      </ul>
+      <div class="quote-box" style="margin-top:10px;"><div class="src">例如</div>正肩设计让肩部线条更利落，适合通勤、职场类穿搭。</div>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>领型</h3>
+      <ul>
+        <li>常见：圆领 / V 领 / 高领 / 半高领 / 翻领 / 方领 / 衬衫领</li>
+        <li>V 领：形成<b>纵向视觉线条</b></li>
+        <li>高领：保暖性强，但脖子较短的人要看<b>领高与整体比例</b></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>袖型</h3>
+      <ul>
+        <li>常见：正常袖 / 落肩袖 / 泡泡袖 / 喇叭袖 / 插肩袖 / 五分袖 / 七分袖</li>
+        <li>袖型不仅决定风格，也会<b>改变肩臂的视觉比例</b></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 12 03-10 结构2 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx">03 · 结构二</div>
+    <div><h2>服装结构：腰线与长度（下）</h2><div class="en">STRUCTURE · WAIST & LENGTH</div></div>
+  </div>
+  <div class="grid g2" style="margin-bottom:16px;">
+    <div class="card">
+      <h3><span class="dot"></span>腰线：讲「显高、显比例」的关键</h3>
+      <div>
+        <span class="pill pink">高腰</span><span class="pill">中腰</span><span class="pill">低腰</span>
+        <span class="pill pink">收腰</span><span class="pill">无明显腰线</span>
+      </div>
+      <div class="quote-box" style="margin-top:12px;"><div class="src">高腰设计</div>提高视觉腰线，通常有利于<b>拉长下半身比例</b>——这是主播讲显高时最常用的知识点。</div>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>长度：本身没有优缺点</h3>
+      <p>衣长 / 裤长 / 裙长的关键，是<b>长度和身材比例是否匹配</b>。</p>
+      <div class="vs-row" style="margin-top:12px;">
+        <div class="good"><div class="tagline">165cm</div>同一件长款外套，穿出来可能是利落的长款。</div>
+        <div class="bad"><div class="tagline">150cm</div>则需要重点看肩型、腰线和整体比例，否则可能压身高。</div>
+      </div>
+    </div>
+  </div>
+  <div class="callout">
+    <b>记住：</b>没有任何一个长度天然「显高」或「显矮」——<b>比例匹配</b>才是答案。讲长度时，永远带上身高场景一起讲。
+  </div>
+</section>
+
+<!-- ========== 13 03-11 工艺+颜色 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx">03 · 工艺 / 颜色</div>
+    <div><h2>服装工艺 &amp; 颜色基础</h2><div class="en">CRAFT & COLOR</div></div>
+  </div>
+  <div class="grid g2" style="margin-bottom:16px;">
+    <div class="card">
+      <h3><span class="dot"></span>工艺：讲「工艺带来了什么」</h3>
+      <div style="margin-bottom:10px;">
+        <span class="pill">水洗</span><span class="pill">磨毛</span><span class="pill">压褶</span><span class="pill">绗缝</span>
+        <span class="pill">刺绣</span><span class="pill">拼接</span><span class="pill">压线</span><span class="pill">织法变化</span><span class="pill">毛衫组织变化</span>
+      </div>
+      <p><b>核心逻辑：</b>工艺 → 视觉 / 触感变化 → 穿着效果</p>
+      <div class="vs-row" style="margin-top:10px;">
+        <div class="bad"><div class="tagline">✗ 只报名词</div>「采用磨毛工艺。」</div>
+        <div class="good"><div class="tagline">✓ 讲出体验</div>表面经过磨毛处理，摸起来更柔和，视觉上质感也更柔和。</div>
+      </div>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>颜色：每天都会被问</h3>
+      <p style="margin-bottom:8px;">「哪个颜色显白？」「哪个颜色更好搭？」「黑色和咖色怎么选？」</p>
+      <ul>
+        <li><b>基础色：</b>黑 / 白 / 灰 / 米 / 卡其 / 藏蓝 / 牛仔蓝——更容易搭配，适合作为衣橱基础色</li>
+        <li><b>彩色：</b>理解明度、饱和度、冷暖色调，而不是简单分「显白 / 不显白」——颜色影响的是<b>肤色观感、穿搭风格和视觉重点</b></li>
+      </ul>
+      <div style="margin-top:8px;">
+        <span class="pill gray">黑 → 更百搭、更利落</span>
+        <span class="pill gray">米白 → 更柔和、更轻盈</span>
+        <span class="pill gray">牛仔蓝 → 日常感强、易搭基础上装</span>
+      </div>
+    </div>
+  </div>
+  <div class="callout"><b>颜色即卖点：</b>同一款商品的不同颜色，卖点可以不同——按颜色分别给购买理由。</div>
+</section>
+
+<!-- ========== 14 03-12 品类表1 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx">03 · 品类一</div>
+    <div><h2>不同品类该讲什么（上）</h2><div class="en">CATEGORY MAP · PART 1</div></div>
+  </div>
+  <table class="table">
+    <tr><th style="width:110px;">品类</th><th>重点讲解</th><th style="width:280px;">消费者的核心问题</th></tr>
+    <tr><td class="cat">T 恤</td><td>面料、透气性、软硬程度、版型、领口、透不透、日常搭配</td><td>穿着舒不舒服？好不好搭？</td></tr>
+    <tr><td class="cat">衬衫</td><td>面料、透气性、软硬度、版型、肩线、衣长、领型、透视程度、通勤场景</td><td>穿起来有没有质感？是否容易搭配？</td></tr>
+    <tr><td class="cat">针织</td><td>纱线、柔软度、厚薄、弹性、亲肤感、起球风险、洗护、版型</td><td>舒服吗？暖不暖？显不显臃肿？好不好打理？</td></tr>
+    <tr><td class="cat">牛仔裤</td><td>牛仔面料、弹性、腰型、裤型、裤长、裤脚、洗水、臀腿修饰、腿型修饰</td><td>显不显腿型？舒不舒服？好不好搭？</td></tr>
+    <tr><td class="cat">西裤 / 休闲裤</td><td>面料、垂坠感、挺括度、腰头、裤型、裤线、通勤场景</td><td>有没有质感？修饰腿型吗？适不适合通勤？</td></tr>
+  </table>
+  <div class="callout" style="margin-top:16px;"><b>原则：</b>不同品类消费者关注点完全不同——不要把所有品类讲成同一套话术。</div>
+</section>
+
+<!-- ========== 15 03-13 品类表2 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx">03 · 品类二</div>
+    <div><h2>不同品类该讲什么（下）</h2><div class="en">CATEGORY MAP · PART 2</div></div>
+  </div>
+  <table class="table">
+    <tr><th style="width:110px;">品类</th><th>重点讲解</th><th style="width:280px;">消费者的核心问题</th></tr>
+    <tr><td class="cat">半身裙</td><td>裙型、裙长、腰线、面料、垂坠感、臀胯修饰、搭配</td><td>显不显比例？显不显腿？好不好搭？</td></tr>
+    <tr><td class="cat">连衣裙</td><td>整体廓形、腰线、衣长、领型、袖型、面料、场景</td><td>穿一件能不能完成整体造型？</td></tr>
+    <tr><td class="cat">外套 / 大衣</td><td>面料、厚度、保暖性、肩型、廓形、衣长、内搭空间、穿着场景</td><td>保暖吗？显不显臃肿？里面能不能搭？</td></tr>
+    <tr><td class="cat">羽绒服</td><td>填充物、充绒量、蓬松度、厚度、防风性、廓形、长度、保暖性</td><td>暖不暖？重不重？显不显胖？</td></tr>
+  </table>
+  <div class="callout warn" style="margin-top:16px;"><b>羽绒服特别注意：</b>填充物、充绒量等指标属于强合规字段——只讲商品详情页 / 吊牌标注的真实信息，不夸大、不虚构。</div>
+</section>
+
+<!-- ========== 16 03-14 身材 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx">03 · 身材</div>
+    <div><h2>不同身材与版型的关系</h2><div class="en">BODY TYPES & FIT</div></div>
+  </div>
+  <div class="grid g2" style="margin-bottom:14px;">
+    <div class="card">
+      <h3><span class="dot"></span>小个子</h3>
+      <p>关注：腰线、衣长、裤长、裙长、上下比例、纵向线条</p>
+      <p style="margin-top:6px;"><b>常见思路：</b>上短下长、提高腰线、减少视觉切割、保持纵向延伸。</p>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>苹果型</h3>
+      <p>关注：腰腹空间、面料贴合度、上装长度、领型、下装比例</p>
+      <p style="margin-top:6px;"><b>思路：</b>腰腹明显时不要简单说「穿宽松的就行」，要结合面料、版型、腰线、衣长、廓形综合判断，避免过度贴身，利用面料和廓形形成空间。</p>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>梨形</h3>
+      <p>关注：肩胯平衡、腰线、臀胯空间、下装版型</p>
+      <p style="margin-top:6px;"><b>思路：</b>看裤子的臀腿空间、裆部设计、裤型以及面料弹性；上下视觉平衡、弱化胯部、强调腰线。</p>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>沙漏型 / 直筒型</h3>
+      <p><b>沙漏型：</b>关注腰线、曲线、收腰设计、上下比例——大胆强调腰线和曲线。</p>
+      <p style="margin-top:6px;"><b>直筒型：</b>关注腰线、层次、廓形、曲线塑造——用收腰、腰带、廓形变化制造曲线。</p>
+    </div>
+  </div>
+  <div class="callout warn">
+    <b>不要给消费者贴标签：</b>✗「你是梨形，所以只能穿什么」✗「梨形身材就穿 A 字裙」——局部问题（胯宽 / 大腿粗看臀腿空间；小腿粗看裤脚宽度、裤长、裤型、裙长）要单独分析、给有依据的建议。
+  </div>
+</section>
+
+<!-- ========== 17 03-15 身材判断逻辑 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx">03 · 核心逻辑</div>
+    <div><h2>身材判断的核心逻辑：四问</h2><div class="en">THE 4-QUESTION METHOD</div></div>
+  </div>
+  <div class="callout warn" style="margin-bottom:18px;">
+    <b>最终要形成的思维：</b>不要「消费者是什么身材 → 套公式推款式」，而是——
+  </div>
+  <div class="steps">
+    <div class="step"><div class="no">1</div><div class="body"><h4>她的问题在哪里？</h4><p>消费者对自己哪里不满意——腰腹、胯部、腿型、身高比例？</p></div></div>
+    <div class="step"><div class="no">2</div><div class="body"><h4>这件商品哪个地方可以解决这个问题？</h4><p>把消费者的困扰，对应到商品的具体设计上。</p></div></div>
+    <div class="step"><div class="no">3</div><div class="body"><h4>具体通过什么设计解决？</h4><p>腰线？廓形？裤型？面料弹性？——指得出具体位置才算懂。</p></div></div>
+    <div class="step"><div class="no">4</div><div class="body"><h4>穿出来会有什么视觉变化？</h4><p>用消费者能想象的画面描述结果：「腰线上移、腿显得更长」。</p></div></div>
+  </div>
+  <div class="callout good" style="margin-top:16px;"><b>闭环公式：</b>身材问题 → 商品设计 → 穿着效果。能做到这三步，才是真正的「懂商品」。</div>
+</section>
+
+<!-- ========== 18 04-1 商品认知 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx pink">04 · 商品认知一</div>
+    <div><h2>真正认识你正在卖的东西</h2><div class="en">PRODUCT KNOWLEDGE</div></div>
+  </div>
+  <div class="vs-row" style="margin-bottom:16px;">
+    <div class="bad"><div class="tagline">商品基础知识解决的是</div>我能不能<b>看懂一件衣服</b>。</div>
+    <div class="good"><div class="tagline">商品认知解决的是</div>我能不能看懂「<b>这件 ONLY 为什么值得卖</b>」。</div>
+  </div>
+  <div class="grid g5">
+    <div class="card"><h3><span class="dot"></span>商品身份</h3><ul><li>款号 / 品类 / 系列</li><li>上市季节</li><li>颜色 / 尺码</li></ul></div>
+    <div class="card"><h3><span class="dot"></span>商品材质</h3><ul><li>面料 / 成分</li><li>厚薄 / 弹性 / 手感</li><li>透气性 / 保暖性</li></ul></div>
+    <div class="card"><h3><span class="dot"></span>商品版型</h3><ul><li>修身 / 合身 / 宽松</li><li>裤型 / 裙型 / 廓形</li><li>衣长 / 裤长 / 腰型</li></ul></div>
+    <div class="card"><h3><span class="dot"></span>商品价格</h3><ul><li>吊牌价 / 直播价 / 活动价</li><li>优惠机制 / 券</li><li>会员权益</li></ul></div>
+    <div class="card"><h3><span class="dot"></span>商品库存</h3><ul><li>当前 / 颜色 / 尺码库存</li><li>是否断码</li></ul></div>
+  </div>
+  <div class="callout" style="margin-top:16px;">
+    <b>主播一定要知道：</b>库存不是简单的数字，而是<b>直播销售策略的一部分</b>——哪些款压轴、哪些款限量促单，都建立在库存认知上。
+  </div>
+</section>
+
+<!-- ========== 19 04-2 卖点公式 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx pink">04 · 商品认知二</div>
+    <div><h2>信息不是越多越好：核心卖点公式</h2><div class="en">SELLING POINT FORMULA</div></div>
+  </div>
+  <div class="grid g2" style="margin-bottom:16px;">
+    <div class="card">
+      <h3><span class="dot"></span>三步筛选（不要念商品卡）</h3>
+      <div class="steps">
+        <div class="step"><div class="no pink">1</div><div class="body"><p>找到<b>消费者最在意</b>的内容。</p></div></div>
+        <div class="step"><div class="no pink">2</div><div class="body"><p>找到商品<b>最有竞争力</b>的内容。</p></div></div>
+        <div class="step"><div class="no pink">3</div><div class="body"><p>把两者<b>重合</b>起来 → 核心卖点。</p></div></div>
+      </div>
+      <div class="callout" style="margin-top:12px;font-size:14px;"><b>公式：</b>消费者需求 × 商品优势 = 核心卖点</div>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>一款商品：1 个核心 + 2–3 个辅助</h3>
+      <div class="quote-box" style="margin-bottom:10px;"><div class="src">示例 · ONLY 羊毛衫</div>
+        <b>核心卖点：</b>100% 纯羊毛，同时可以机洗。<br>
+        <b>辅助卖点：</b>轻薄有质感 / 保暖但不臃肿 / 四种领型满足不同穿搭需求。
+      </div>
+      <div class="vs-row">
+        <div class="bad"><div class="tagline">✗ 避免</div>「什么都讲了，但消费者不知道为什么要买。」</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 20 04-3 卖点五来源 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx pink">04 · 商品认知三</div>
+    <div><h2>商品卖点的五个来源</h2><div class="en">5 SOURCES OF SELLING POINTS</div></div>
+  </div>
+  <div class="grid g5" style="margin-bottom:16px;">
+    <div class="card"><h3><span class="dot"></span>① 面料</h3><ul><li>100% 羊毛</li><li>高弹牛仔</li><li>柔软亲肤 / 轻薄</li><li>有质感</li></ul></div>
+    <div class="card"><h3><span class="dot"></span>② 版型</h3><ul><li>九分 / 直筒 / 微喇</li><li>高腰</li><li>宽松</li></ul></div>
+    <div class="card"><h3><span class="dot"></span>③ 设计</h3><ul><li>特殊领型 / 腰线设计</li><li>裤线 / 门襟</li><li>袖型 / 口袋</li></ul></div>
+    <div class="card"><h3><span class="dot"></span>④ 穿着效果</h3><ul><li>显高 / 修饰腿型</li><li>修饰肩型</li><li>不显臃肿 / 更有比例</li></ul></div>
+    <div class="card"><h3><span class="dot"></span>⑤ 商品价值</h3><ul><li>价格优势 / 门店同款</li><li>品牌背书</li><li>特殊工艺 / 高性价比</li></ul></div>
+  </div>
+  <div class="vs-row">
+    <div class="bad"><div class="tagline">✗ 不要这样讲设计</div>「这件衣服有一个很好看的纽扣。」</div>
+    <div class="good"><div class="tagline">✓ 要问自己</div>这个设计对消费者有什么意义？</div>
+  </div>
+</section>
+
+<!-- ========== 21 05-1 什么是卖点 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx pink">05 · 卖点提炼一</div>
+    <div><h2>什么叫真正的卖点？</h2><div class="en">WHAT IS A SELLING POINT</div></div>
+  </div>
+  <div class="callout" style="margin-bottom:16px;">
+    <b>卖点不是商品参数的复读，它应该回答一条完整的链：</b>商品信息 → 视觉效果 → 消费者利益 → 目标人群
+  </div>
+  <div class="card" style="margin-bottom:16px;">
+    <h3><span class="dot"></span>示范：一条「九分裤长」如何变成完整卖点</h3>
+    <div class="chain" style="margin-top:6px;">
+      <span class="node">九分裤长<br><small style="color:var(--muted);font-weight:400;">商品信息</small></span><span class="arr">→</span>
+      <span class="node">裤脚露出脚踝<br><small style="color:var(--muted);font-weight:400;">视觉效果</small></span><span class="arr">→</span>
+      <span class="node">视觉上减少腿部堆叠，更利落<br><small style="color:var(--muted);font-weight:400;">消费者利益</small></span><span class="arr">→</span>
+      <span class="node hl">对小个子女生尤其友好<br><small style="color:#c04a72;font-weight:400;">目标人群</small></span>
+    </div>
+  </div>
+  <div class="vs-row">
+    <div class="bad"><div class="tagline">✗ 卖点不是</div>「这条裤子是九分裤。」（信息陈述）</div>
+    <div class="good"><div class="tagline">✓ 卖点是</div>「九分长度对小个子友好，因为它不会像普通长裤那样在脚面堆起来。」（利益 + 人群）</div>
+  </div>
+</section>
+
+<!-- ========== 22 05-2 提炼公式 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx pink">05 · 卖点提炼二</div>
+    <div><h2>卖点提炼公式 + 完整示范</h2><div class="en">FORMULA & DEMO</div></div>
+  </div>
+  <div class="callout" style="margin-bottom:16px;">
+    <b>提炼公式：</b>商品特点 → 为什么 → 穿着效果 → 适合谁
+  </div>
+  <div class="quote-box" style="margin-bottom:16px;">
+    <div class="src">完整表达示范 · 九分直筒裤</div>
+    「这条裤子是<b>九分直筒版型</b>，裤脚不会堆在脚面上，同时直筒的线条可以把<b>腿部视觉拉得更直</b>，所以对于<b>小个子、腿型不够直的女生</b>都比较友好。」
+  </div>
+  <div class="grid g4">
+    <div class="card"><h3><span class="dot"></span>商品特点</h3><p>九分 + 直筒版型（是什么）</p></div>
+    <div class="card"><h3><span class="dot"></span>为什么</h3><p>裤脚不堆积、线条顺直（原理）</p></div>
+    <div class="card"><h3><span class="dot"></span>穿着效果</h3><p>腿部视觉更直、更利落（结果）</p></div>
+    <div class="card"><h3><span class="dot"></span>适合谁</h3><p>小个子、腿型不直的女生（人群）</p></div>
+  </div>
+</section>
+
+<!-- ========== 23 05-3 证据 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx pink">05 · 卖点提炼三</div>
+    <div><h2>卖点一定要有「证据」</h2><div class="en">EVIDENCE-BASED SELLING</div></div>
+  </div>
+  <div class="vs-row" style="margin-bottom:16px;">
+    <div class="bad"><div class="tagline">✗ 只给结论</div>「这条裤子特别显瘦。」<br>「采用高支纱线。」</div>
+    <div class="good"><div class="tagline">✓ 结论 + 原因 + 证据</div>「这条裤子为什么显瘦？因为它是比较顺的直筒线条，从大腿到裤脚没有明显的收紧和堆积，所以视觉上更利落。」<br>「纱线更细、更顺滑，所以摸起来更柔软，贴身穿也不容易觉得扎。」</div>
+  </div>
+  <div class="card" style="margin-bottom:16px;">
+    <h3><span class="dot"></span>表达结构</h3>
+    <div class="chain">
+      <span class="node start">结论</span><span class="arr">→</span>
+      <span class="node">原因</span><span class="arr">→</span>
+      <span class="node hl">证据（看得见 / 摸得着）</span>
+    </div>
+  </div>
+  <div class="callout"><b>为什么重要：</b>有证据的卖点消费者才会信——「看这条从大腿到裤脚的直线」比「真的显瘦」有力一百倍。</div>
+</section>
+
+<!-- ========== 24 05-4 语言转换 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx pink">05 · 卖点提炼四</div>
+    <div><h2>商品语言 → 消费者语言</h2><div class="en">TRANSLATE FOR CUSTOMERS</div></div>
+  </div>
+  <table class="table">
+    <tr><th style="width:180px;">商品语言（吊牌 / 商品卡）</th><th>消费者语言（直播间这样说）</th></tr>
+    <tr><td><b>高腰设计</b></td><td>腰线往上提，腿会显得更长。</td></tr>
+    <tr><td><b>垂坠感好</b></td><td>面料会自然往下走，不会在身上堆起来，腿部线条看起来更顺。</td></tr>
+    <tr><td><b>宽松廓形</b></td><td>身体和衣服之间有空间，不会紧紧贴在身上，对腰腹比较明显的姐妹会更友好。</td></tr>
+    <tr><td><b>高支纱线</b></td><td>纱线更细、更顺滑，摸起来更柔软，贴身穿也不容易觉得扎。</td></tr>
+    <tr><td><b>磨毛工艺</b></td><td>表面经过磨毛处理，摸起来更柔和，视觉上质感也更柔和。</td></tr>
+  </table>
+  <div class="callout warn" style="margin-top:16px;">
+    <b>尤其要避免：</b>把商品卡的书面词汇直接念给消费者听——消费者听不懂「廓形」「垂坠感」，只听得懂「穿上不贴身」「线条更顺」。
+  </div>
+</section>
+
+<!-- ========== 25 05-5 分人话术 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx pink">05 · 卖点提炼五</div>
+    <div><h2>同一件商品，四套讲法</h2><div class="en">ONE PRODUCT, FOUR ANGLES</div></div>
+  </div>
+  <div class="grid g2" style="margin-bottom:16px;">
+    <div class="card"><h3><span class="dot"></span>对小个子</h3><p>讲：<b>裤长、比例、显高</b>。</p></div>
+    <div class="card"><h3><span class="dot"></span>对梨形</h3><p>讲：<b>臀胯空间、腿型修饰</b>。</p></div>
+    <div class="card"><h3><span class="dot"></span>对通勤女性</h3><p>讲：<b>质感、利落、搭配、场景</b>。</p></div>
+    <div class="card"><h3><span class="dot"></span>对价格敏感消费者</h3><p>讲：<b>直播价格、活动、性价比</b>。</p></div>
+  </div>
+  <div class="callout good">
+    <b>核心原则：</b>卖点不是固定答案，而是<b>根据消费者需求进行选择</b>——同一个商品，面对不同的人，亮出不同的那一面。
+  </div>
+</section>
+
+<!-- ========== 26 06-1 搭配逻辑 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx pink">06 · 穿搭一</div>
+    <div><h2>基础搭配逻辑：从卖单品到卖整套</h2><div class="en">STYLING BASICS</div></div>
+  </div>
+  <div class="grid g2" style="margin-bottom:16px;">
+    <div class="card">
+      <h3><span class="dot"></span>最基础的 10 条视觉关系</h3>
+      <div>
+        <span class="pill blue">上短下长</span><span class="pill blue">上长下短</span>
+        <span class="pill blue">上宽下窄</span><span class="pill blue">上窄下宽</span>
+        <span class="pill blue">内紧外松</span><span class="pill blue">内短外长</span>
+        <span class="pill gold">同色系</span><span class="pill gold">深浅搭配</span>
+        <span class="pill gold">冷暖搭配</span><span class="pill gold">繁简搭配</span>
+      </div>
+      <p style="margin-top:12px;">这 10 条是直播间讲搭配时的「语法」——所有搭配建议都可以从它们推导出来。</p>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>升级你的搭配表达</h3>
+      <div class="vs-row" style="margin-bottom:12px;">
+        <div class="bad"><div class="tagline">✗ 只说好看</div>「这样搭特别好看。」</div>
+        <div class="good"><div class="tagline">✓ 讲出为什么</div>上衣选短款把腰线提高，下装搭直筒裤，下半身视觉比例更长——小个子穿不容易被压住。</div>
+      </div>
+      <p><b>消费者真正想问的是：</b>这条裤子上面穿什么？适合什么场景？买了它，衣柜里哪些衣服能和它搭？</p>
+    </div>
+  </div>
+  <div class="callout"><b>表达链路：</b>单品 → 搭配 → 场景 → 整套解决方案。比例，比「好不好看」更重要。</div>
+</section>
+
+<!-- ========== 27 06-2 一衣多搭 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx pink">06 · 穿搭二</div>
+    <div><h2>一衣多搭：让消费者看到「衣橱利用率」</h2><div class="en">ONE ITEM, MULTIPLE LOOKS</div></div>
+  </div>
+  <div class="card" style="margin-bottom:16px;">
+    <h3><span class="dot"></span>示例：一条 ONLY 牛仔裤的三个场景</h3>
+    <div class="grid g3" style="margin-top:6px;">
+      <div class="quote-box"><div class="src">日常</div>牛仔裤 + 针织衫</div>
+      <div class="quote-box"><div class="src">通勤</div>牛仔裤 + 衬衫 + 西装 / 外套</div>
+      <div class="quote-box"><div class="src">秋冬</div>牛仔裤 + 羊毛衫 + 大衣</div>
+    </div>
+  </div>
+  <div class="vs-row" style="margin-bottom:16px;">
+    <div class="good"><div class="tagline">✓ 让消费者产生</div>「这件衣服我买回去可以穿很多次。」</div>
+    <div class="bad"><div class="tagline">✗ 而不是</div>「只能这一套穿。」</div>
+  </div>
+  <div class="callout">
+    <b>要求：</b>每一件主推商品，至少延伸出 <b>2–3 个场景</b>的搭法——不是全部都讲，但主播自己心里要有完整画面。
+  </div>
+</section>
+
+<!-- ========== 28 06-3 身材+场景搭配 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx pink">06 · 穿搭三</div>
+    <div><h2>按身材搭配 · 按场景搭配</h2><div class="en">BY BODY & OCCASION</div></div>
+  </div>
+  <div class="grid g3" style="margin-bottom:16px;">
+    <div class="card"><h3><span class="dot"></span>150cm 小个子</h3><p>提高腰线、减少视觉切割、保持纵向比例。</p></div>
+    <div class="card"><h3><span class="dot"></span>梨形</h3><p>上下视觉平衡、弱化胯部、强调腰线。</p></div>
+    <div class="card"><h3><span class="dot"></span>腰腹明显</h3><p>避免过度贴身，利用面料和廓形形成空间。</p></div>
+  </div>
+  <div class="card" style="margin-bottom:16px;">
+    <h3><span class="dot"></span>给消费者「穿衣答案」</h3>
+    <p style="margin-bottom:10px;">主动回答场景问题：上班穿什么？周末逛街穿什么？约会穿什么？天气变冷之后怎么叠穿？</p>
+    <div class="vs-row">
+      <div class="bad"><div class="tagline">✗ 笼统推荐</div>「这两个很好看。」</div>
+      <div class="good"><div class="tagline">✓ 场景化建议</div>「如果你平时是通勤穿，我建议这条裤子搭一件简洁一点的针织，再套一件短外套；如果是周末休闲，就换成宽松一点的上衣，整体会更轻松。」</div>
+    </div>
+  </div>
+  <div class="callout good"><b>金句：</b>直播间不是一件一件卖衣服，而是在帮助消费者完成一套穿搭。</div>
+</section>
+
+<!-- ========== 29 07-1 商品角色 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx pink">07 · 组合一</div>
+    <div><h2>直播间商品的五种角色</h2><div class="en">5 ROLES IN THE LINEUP</div></div>
+  </div>
+  <div class="grid g5">
+    <div class="card"><h3><span class="dot"></span>引流款</h3><p><b>目的：</b>让消费者愿意停留、点击、进入直播间。</p><p style="margin-top:8px;"><b>特点：</b>价格有吸引力、卖点简单、容易理解、需求广。</p></div>
+    <div class="card"><h3><span class="dot"></span>主推款 / 爆款</h3><p><b>目的：</b>承担主要销售。</p><p style="margin-top:8px;"><b>重点：</b>商品力强、人群广、卖点明确、转化稳定。</p></div>
+    <div class="card"><h3><span class="dot"></span>利润款</h3><p><b>目的：</b>提升整体利润。</p><p style="margin-top:8px;"><b>特点：</b>消费者需要更强的购买理由。</p></div>
+    <div class="card"><h3><span class="dot"></span>搭配款</h3><p><b>目的：</b>帮助主推商品形成完整穿搭，并促进连带。</p></div>
+    <div class="card"><h3><span class="dot"></span>形象款</h3><p><b>目的：</b>提升直播间整体商品调性和品牌感。</p></div>
+  </div>
+  <div class="callout" style="margin-top:16px;"><b>对主播的意义：</b>不同角色 → 不同讲法和时间分配。主推款反复深讲，引流款快速清晰，形象款输出调性——不要每件商品都用同样的时间介绍。</div>
+</section>
+
+<!-- ========== 30 07-2 连带+价格带 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx pink">07 · 组合二</div>
+    <div><h2>连带逻辑与价格带衔接</h2><div class="en">CROSS-SELL & PRICE LADDER</div></div>
+  </div>
+  <div class="grid g2" style="margin-bottom:16px;">
+    <div class="card">
+      <h3><span class="dot"></span>消费者为什么买第二件？给真实理由</h3>
+      <div class="vs-row" style="margin-bottom:12px;">
+        <div class="bad"><div class="tagline">✗ 不要只说</div>「姐妹们这件也一起拍。」</div>
+      </div>
+      <ul>
+        <li><b>场景不同</b> —— 一件上班穿，一件周末穿</li>
+        <li><b>搭配不同</b> —— 同一条裤子换不同上衣，穿出两种风格</li>
+        <li><b>天气不同</b> —— 初秋单穿，降温以后可以叠穿</li>
+        <li><b>衣橱利用率</b> —— 一件衣服能和衣柜里很多基础款搭配</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>价格带衔接：防止转化断层</h3>
+      <ul>
+        <li>不同价格商品背后，吸引来的消费者也可能不同</li>
+        <li>低价爆款直接切到高客单商品，购买决策门槛可能突然提高，<b>容易出现转化断层</b></li>
+        <li>商品切换时要关注：<b>价格 → 人群 → 商品价值 → 搭配逻辑</b>，而不是只看「下一件商品卖多少钱」</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout warn"><b>提醒：</b>通过超低价商品吸引来的用户，天然对价格更敏感——切换商品时先想人群，再想价格。</div>
+</section>
+
+<!-- ========== 31 08 问题处理 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx pink">08 · 问题处理</div>
+    <div><h2>消费者问什么，你就要能答什么</h2><div class="en">Q&amp;A READINESS</div></div>
+  </div>
+  <table class="table">
+    <tr><th style="width:110px;">类别</th><th>消费者会问</th><th>回答要求</th></tr>
+    <tr><td class="cat">基础信息</td><td>「什么面料？」「厚不厚？」</td><td>不能只回答成分——还要讲「穿起来什么感觉」；结合季节、厚度、场景、是否适合叠穿回答</td></tr>
+    <tr><td class="cat">穿着体验</td><td>扎不扎？透不透？闷不闷？热不热？有没有弹性？会不会皱 / 缩水 / 起球？好不好打理？</td><td>根据商品信息和实际试穿体验回答，<b>不能凭感觉随意承诺</b></td></tr>
+    <tr><td class="cat">身材类</td><td>「150 能穿吗？」</td><td>✗ 只回「可以」——综合身高、体型、腰围、臀围、腿型、商品长度、版型，给有依据的建议</td></tr>
+    <tr><td class="cat">尺码类</td><td>「我穿什么码？」</td><td>尺码不是只看体重；同样 160cm / 50kg 不同身材穿出来可能完全不同，不能机械地「160、50 公斤就是 M」</td></tr>
+    <tr><td class="cat">搭配类</td><td>「这条裤子配什么？」</td><td>不只推荐一件——按 基础搭配 → 场景搭配 → 进阶搭配 回答</td></tr>
+    <tr><td class="cat">价格类</td><td>「为什么直播间这么便宜？」</td><td>围绕直播活动、当前优惠、商品本身、品牌渠道说明；<b>不要</b>承诺「以后绝不会有这个价格」「今天不买一定涨价」「全网最低」</td></tr>
+  </table>
+</section>
+
+<!-- ========== 32 09 实操七步 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx pink">09 · 实操</div>
+    <div><h2>拿到陌生商品：七步法</h2><div class="en">THE 7-STEP METHOD</div></div>
+  </div>
+  <div class="callout warn" style="margin-bottom:14px;"><b>最重要的一条：</b>拿到一件陌生商品，不要马上打开话术背——先自己看。</div>
+  <div class="grid g2" style="gap:12px;">
+    <div class="step"><div class="no">看</div><div class="body"><h4>第一步 · 看</h4><p>颜色 / 面料 / 版型 / 廓形 / 长度 / 设计细节。先回答：<b>这件衣服第一眼给我的感觉是什么？</b></p></div></div>
+    <div class="step"><div class="no">摸</div><div class="body"><h4>第二步 · 摸</h4><p>柔软度、厚薄、弹性、挺括度、垂坠感、表面肌理、亲肤感。</p></div></div>
+    <div class="step"><div class="no">穿</div><div class="body"><h4>第三步 · 穿</h4><p>上身观察：肩型、胸围、腰线、臀部、腿部、衣长、裤长、整体比例。</p></div></div>
+    <div class="step"><div class="no">找</div><div class="body"><h4>第四步 · 找</h4><p>从面料 / 版型 / 设计 / 穿着效果 / 场景 / 价格 六个方向找卖点。<b>这件商品最值得买的地方是什么？</b></p></div></div>
+    <div class="step"><div class="no">想</div><div class="body"><h4>第五步 · 想</h4><p>适合谁（小个子 / 高个子 / 梨形 / 苹果型 / 通勤 / 休闲）？解决什么问题（显高 / 修饰腿型 / 修饰腰腹 / 保暖 / 好搭 / 好打理 / 提升质感）？</p></div></div>
+    <div class="step"><div class="no">搭</div><div class="body"><h4>第六步 · 搭</h4><p>想清楚：上装 + 下装 + 外套 + 鞋子 / 配饰。不一定全讲，但主播自己要形成完整画面。</p></div></div>
+  </div>
+  <div class="callout good" style="margin-top:14px;"><b>第七步 · 讲：</b>按照「是什么 → 为什么好 → 细节证明 → 适合谁 → 怎么搭 → 什么场景 → 购买理由」组织直播表达。</div>
+</section>
+
+<!-- ========== 33 09 完整示范 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx pink">09 · 示范</div>
+    <div><h2>完整表达示范：九分直筒牛仔裤</h2><div class="en">FULL DEMO</div></div>
+  </div>
+  <div class="quote-box" style="font-size:16px;line-height:2.15;margin-bottom:16px;">
+    <div class="src">一段合格的直播间商品表达</div>
+    「这是一条<b>九分直筒牛仔裤</b>，它最大的特点其实不是单纯的九分，而是九分长度加直筒版型结合起来之后，<b>对小个子特别友好</b>。大家看它从大腿到裤脚的线条是比较顺的，不会紧紧贴着腿，也不会在脚面堆起来，所以<b>视觉上会更利落</b>。平时 150 到 160 左右的姐妹，如果你一直觉得普通长裤容易堆裤脚，这种九分长度会更好驾驭。上面搭针织、衬衫都可以，秋冬外面再加一件短外套或者大衣，<b>一条裤子可以解决很多日常穿搭</b>。」
+  </div>
+  <div class="grid g4">
+    <div class="card"><h3><span class="dot"></span>是什么</h3><p>九分直筒牛仔裤</p></div>
+    <div class="card"><h3><span class="dot"></span>为什么好</h3><p>九分 + 直筒 → 不堆脚面、线条顺</p></div>
+    <div class="card"><h3><span class="dot"></span>细节证明</h3><p>「大家看从大腿到裤脚的线条」</p></div>
+    <div class="card"><h3><span class="dot"></span>适合谁 + 场景 + 搭配</h3><p>150–160 小个子 / 日常 / 针织、衬衫、外套</p></div>
+  </div>
+</section>
+
+<!-- ========== 34 10 四大公式 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx pink">10 · 核心方法</div>
+    <div><h2>商品表达四大公式</h2><div class="en">4 CORE FORMULAS</div></div>
+  </div>
+  <div class="grid g2" style="gap:14px;">
+    <div class="card">
+      <h3><span class="dot"></span>公式一：商品特点 → 消费者利益</h3>
+      <ul>
+        <li>高腰 → 提高腰线 → <b>显腿长</b></li>
+        <li>垂坠 → 线条更顺 → <b>更显利落</b></li>
+        <li>高弹 → 活动更舒服 → <b>久坐不勒</b></li>
+        <li>轻薄羊毛 → 保暖但不厚重 → <b>秋冬内搭更轻盈</b></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>公式二：卖点 → 原因 → 证据</h3>
+      <div class="vs-row">
+        <div class="bad"><div class="tagline">✗</div>「这条裤子特别显瘦。」</div>
+        <div class="good"><div class="tagline">✓</div>「为什么显瘦？因为它是比较顺的直筒线条，从大腿到裤脚没有明显收紧和堆积，视觉上更利落。」</div>
+      </div>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>公式三：消费者问题 → 商品解决方案</h3>
+      <ul>
+        <li>小个子 · 裤长容易堆 → <b>九分长度</b></li>
+        <li>腿型不直 · 线条不够顺 → <b>直筒版型</b></li>
+        <li>怕羊毛难打理 → <b>可机洗羊毛</b></li>
+        <li>秋冬怕臃肿 → <b>轻薄保暖羊毛</b></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span>公式四：商品 → 搭配 → 场景</h3>
+      <ul>
+        <li>羊毛衫 → 牛仔裤 → <b>日常</b></li>
+        <li>羊毛衫 → 西裤 → <b>通勤</b></li>
+        <li>羊毛衫 → 半身裙 → <b>女性化穿搭</b></li>
+        <li>羊毛衫 → 大衣 → <b>秋冬叠穿</b></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 35 11 商品思维 ========== -->
+<section class="slide">
+  <div class="slide-head">
+    <div class="idx pink">11 · 商品思维</div>
+    <div><h2>拿到任何商品，先问自己 9 个问题</h2><div class="en">PRODUCT MINDSET</div></div>
+  </div>
+  <div class="grid g3" style="gap:12px;margin-bottom:16px;">
+    <div class="card"><h3><span class="dot"></span>① 这是什么？</h3><p>品类 / 面料 / 版型 / 廓形</p></div>
+    <div class="card"><h3><span class="dot"></span>② 它有什么？</h3><p>设计 / 工艺 / 功能 / 特点</p></div>
+    <div class="card"><h3><span class="dot"></span>③ 它为什么好？</h3><p>消费者利益是什么？</p></div>
+    <div class="card"><h3><span class="dot"></span>④ 它适合谁？</h3><p>什么身材 / 年龄段 / 需求</p></div>
+    <div class="card"><h3><span class="dot"></span>⑤ 它解决什么问题？</h3><p>显高？显瘦？保暖？舒适？好打理？好搭？</p></div>
+    <div class="card"><h3><span class="dot"></span>⑥ 怎么证明？</h3><p>哪个设计、面料、版型可以证明我的结论？</p></div>
+    <div class="card"><h3><span class="dot"></span>⑦ 怎么搭？</h3><p>搭什么单品？</p></div>
+    <div class="card"><h3><span class="dot"></span>⑧ 什么场景穿？</h3><p>通勤 / 日常 / 约会 / 出游 / 秋冬叠穿</p></div>
+    <div class="card"><h3><span class="dot"></span>⑨ 为什么现在值得买？</h3><p>商品力 + 价格力 + 活动力 + 库存等真实信息</p></div>
+  </div>
+  <div class="callout">
+    <b>商品认知闭环：</b>看懂商品 → 找到卖点 → 找到人群 → 找到痛点 → 找到解决方案 → 找到搭配 → 找到购买理由<br>
+    <b>第一反应不要问</b>「这件话术怎么背」——主播不是在背衣服，而是在理解一件衣服为什么值得消费者买。
+  </div>
+</section>
+
+<!-- ========== 36 结尾 ========== -->
+<section class="slide" style="justify-content:center;">
+  <div class="big-quote" style="margin-bottom:30px;">
+    真正优秀的主播，不是能够把商品卡上的 <span>30 个信息全部念出来</span>，<br>
+    而是能够从 30 个信息里找到最重要的 <span>1–3 个购买理由</span>。
+  </div>
+  <div class="callout good" style="max-width:860px;margin:0 auto;font-size:17px;">
+    然后用消费者听得懂的话，把——<br><br>
+    <b>「这件衣服是什么」</b><br><br>
+    讲成<br><br>
+    <b>「为什么它适合你，而且为什么你现在值得买。」</b>
+  </div>
+  <p style="text-align:center;margin-top:34px;color:var(--muted);font-size:14px;letter-spacing:3px;">ONLY · 城市号主播培训 · 第二阶段｜商品基础</p>
+</section>
+
+</div>
+
+<div class="navbar">
+  <button class="btn" id="prevBtn">上一页</button>
+  <span class="pager" id="pager">1 / 36</span>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <button class="btn" id="nextBtn">下一页</button>
+  <span class="hint">← → / 空格 翻页</span>
+</div>
+
+<script>
+  const slides=[...document.querySelectorAll('.slide')];
+  let cur=0;
+  const pager=document.getElementById('pager');
+  const bar=document.getElementById('bar');
+  const prevBtn=document.getElementById('prevBtn');
+  const nextBtn=document.getElementById('nextBtn');
+  function show(i){
+    if(i<0||i>=slides.length)return;
+    slides[cur].classList.remove('active');
+    cur=i;
+    slides[cur].classList.add('active');
+    slides[cur].scrollTop=0;
+    pager.textContent=(cur+1)+' / '+slides.length;
+    bar.style.width=((cur+1)/slides.length*100)+'%';
+    prevBtn.disabled=cur===0;
+    nextBtn.disabled=cur===slides.length-1;
+  }
+  prevBtn.onclick=()=>show(cur-1);
+  nextBtn.onclick=()=>show(cur+1);
+  document.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(cur+1);}
+    if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(cur-1);}
+    if(e.key==='Home')show(0);
+    if(e.key==='End')show(slides.length-1);
+  });
+  let sx=0;
+  document.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+  document.addEventListener('touchend',e=>{
+    const dx=e.changedTouches[0].clientX-sx;
+    if(dx<-50)show(cur+1);
+    if(dx>50)show(cur-1);
+  },{passive:true});
+  show(0);
+</script>
+<a href="./index.html" class="wb-back">&#9776; 课程目录</a>
+<style>
+  .wb-back{position:fixed;left:16px;bottom:64px;z-index:120;background:rgba(29,53,87,.9);color:#fff;font-size:12.5px;padding:6px 14px;border-radius:999px;text-decoration:none;font-family:"PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:1px;opacity:.7;transition:.2s;box-shadow:0 2px 8px rgba(29,53,87,.25);}
+  .wb-back:hover{opacity:1;background:#2a6db5;}
+  @media print{.wb-back{display:none;}}
+</style>
+</body>
+</html>
