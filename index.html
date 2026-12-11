@@ -73,7 +73,7 @@
   }
   .sc-top{display:flex;align-items:center;gap:16px;}
   .sc-num{
-    font-size:40px;font-weight:800;color:var(--blue-light);line-height:1;
+    font-size:40px;font-weight:800;color:#cbdcf0;line-height:1;
     letter-spacing:-1px;
   }
   .sc-stage{font-size:13px;color:var(--accent);font-weight:600;letter-spacing:2px;}
@@ -81,6 +81,7 @@
   .sc-sub{
     margin-top:18px;font-size:13.5px;color:var(--blue);background:var(--blue-light);
     border-radius:8px;padding:9px 14px;line-height:1.6;
+    min-height:61px;display:flex;align-items:center;
   }
   .sc-desc{margin-top:16px;font-size:14px;line-height:1.85;color:#4e5969;flex:1;}
   .sc-chips{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px;}
@@ -111,6 +112,13 @@
     .hero .sub{font-size:15px;letter-spacing:3px;}
     .stages{grid-template-columns:1fr;}
     .sec-head h2{font-size:22px;}
+    .stage-card{min-width:0;}
+  }
+  @media (max-width:480px){
+    .hero .flow{gap:10px;}
+    .hero .flow span{padding:7px 13px;font-size:13.5px;}
+    .hero .flow i{font-size:13px;}
+    .sc-name{font-size:22px;}
   }
 </style>
 </head>
